@@ -5,3 +5,5 @@ htmlcov/
 .venv/
 mutmut-cache
 .mutmut-cache
+
+*.docx
