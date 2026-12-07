@@ -1,8 +1,8 @@
 import itertools
 
 from . import models
-from .errors import (InvalidStateError, NotFoundError, OutOfStockError,
-                     ValidationError)
+from .errors import InvalidStateError, NotFoundError, OutOfStockError, ValidationError
+from .loyalty import LoyaltyDiscount
 from .models import Order
 from .pricing import DISCOUNT_RATES, PricingCalculator
 
@@ -13,6 +13,7 @@ class OrderService:
         self.inventory = inventory
         self.coupons = coupons
         self.calculator = calculator or PricingCalculator()
+        self.loyalty = LoyaltyDiscount()
         self._orders = {}
         self._ids = itertools.count(1001)
 
@@ -29,8 +30,14 @@ class OrderService:
             raise ValidationError("unknown coupon")
 
         lines = self._resolve_lines(items)
-        pricing = self.calculator.calculate_total(
-            [(price, qty) for _, price, qty in lines], customer_type, coupon)
+        price_lines = [(price, qty) for _, price, qty in lines]
+        total_units = sum(qty for _, _, qty in lines)
+        if self.loyalty.applies(customer_type, customer_id, total_units):
+            pricing = self.calculator.calculate_total_with_loyalty(
+                price_lines, customer_type, coupon)
+        else:
+            pricing = self.calculator.calculate_total(
+                price_lines, customer_type, coupon)
 
         order = Order(
             id=f"ORD-{next(self._ids)}",
