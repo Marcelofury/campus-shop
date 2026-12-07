@@ -1,8 +1,9 @@
 from dataclasses import dataclass
 
-from .loyalty import LOYALTY_RATE
+from .loyalty import LoyaltyDiscount
 
 DISCOUNT_RATES = {"GUEST": 0.0, "STUDENT": 0.10, "STAFF": 0.05}
+LOYALTY = LoyaltyDiscount()
 
 
 @dataclass(frozen=True)
@@ -61,7 +62,7 @@ class PricingCalculator:
         running = subtotal
         student_discount = running * DISCOUNT_RATES[customer_type]
         running -= student_discount
-        loyalty_discount = running * LOYALTY_RATE
+        loyalty_discount = LOYALTY.amount(running)
         running -= loyalty_discount
         customer_discount = student_discount + loyalty_discount
 
