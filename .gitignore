@@ -7,3 +7,4 @@ mutmut-cache
 .mutmut-cache
 
 *.docx
+reports/ci/

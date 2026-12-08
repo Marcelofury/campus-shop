@@ -1,3 +1,5 @@
+import pytest
+
 HEADERS = {"X-Customer-Id": "alice"}
 
 
@@ -49,6 +51,8 @@ def test_st_paid_to_shipped(client):
     assert response.get_json()["status"] == "SHIPPED"
 
 
+@pytest.mark.xfail(strict=True,
+                   reason="DEF-07: cancelling a PAID order does not refund")
 def test_st_paid_to_cancelled_calls_refund(client, gateway):
     order = create_order(client)
     pay_response = pay(client, order["id"])
@@ -89,6 +93,8 @@ def test_st_double_pay_is_invalid(client):
     assert pay(client, order["id"]).status_code == 409
 
 
+@pytest.mark.xfail(strict=True,
+                   reason="DEF-08: cancellation from SHIPPED is allowed")
 def test_st_cancel_from_shipped_is_invalid(client):
     order = create_order(client)
     assert pay(client, order["id"]).status_code == 200

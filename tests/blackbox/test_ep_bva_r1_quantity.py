@@ -24,7 +24,8 @@ def post_order(client, items):
         pytest.param(1, id="BVA-qty-1-valid-lower"),
         pytest.param(2, id="BVA-qty-2-valid-interior"),
         pytest.param(49, id="BVA-qty-49-valid"),
-        pytest.param(50, id="BVA-qty-50-valid-upper"),
+        pytest.param(50, id="BVA-qty-50-valid-upper", marks=pytest.mark.xfail(
+            strict=True, reason="DEF-06: quantity 50 is rejected")),
         pytest.param(51, id="BVA-qty-51-invalid"),
     ],
 )

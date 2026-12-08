@@ -1,12 +1,59 @@
 name: ci
-on: [push]
+
+on:
+  push:
+  pull_request:
+
 jobs:
-  test:
+  quality-gate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -r requirements-dev.txt
-      - run: pytest
+          cache: pip
+
+      - name: Build (install dependencies)
+        run: pip install -r requirements-dev.txt
+
+      - name: Lint (ruff)
+        run: ruff check src tests
+
+      - name: Prepare report directories
+        run: mkdir -p reports/ci/junit reports/ci/coverage
+
+      - name: Unit and white-box tests
+        run: pytest tests/unit tests/whitebox --junitxml=reports/ci/junit/unit.xml
+
+      - name: Black-box tests
+        run: pytest tests/blackbox --junitxml=reports/ci/junit/blackbox.xml
+
+      - name: Integration tests
+        run: pytest tests/integration --junitxml=reports/ci/junit/integration.xml
+
+      - name: Install Playwright browsers
+        run: python -m playwright install --with-deps chromium
+
+      - name: End-to-end tests
+        run: pytest tests/e2e --junitxml=reports/ci/junit/e2e.xml
+
+      - name: Coverage and quality gate (line coverage >= 80%)
+        run: >
+          pytest tests
+          --cov=campusshop --cov-branch
+          --cov-report=term-missing
+          --cov-report=xml:reports/ci/coverage/coverage.xml
+          --cov-report=html:reports/ci/coverage/html
+          --cov-fail-under=80
+          --junitxml=reports/ci/junit/all.xml
+
+      - name: Publish test and coverage reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-and-coverage-reports
+          path: reports/ci/
