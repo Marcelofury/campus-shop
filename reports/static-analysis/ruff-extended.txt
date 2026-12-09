@@ -1,0 +1,13 @@
+﻿src\campusshop\coupons.py:14:17: S608 Possible SQL injection vector through string-based query construction
+src\campusshop\gateways.py:43:21: PLR2004 Magic value used in comparison, consider replacing `500.00` with a constant variable
+src\campusshop\pricing.py:29:9: SIM102 Use a single `if` statement instead of nested `if` statements
+src\campusshop\pricing.py:30:27: PLR2004 Magic value used in comparison, consider replacing `200.00` with a constant variable
+src\campusshop\pricing.py:39:9: SIM108 Use ternary operator `shipping = 0.0 if running > 100.0 or customer_type == "STAFF" else 7.5` instead of `if`-`else`-block
+src\campusshop\pricing.py:39:22: PLR2004 Magic value used in comparison, consider replacing `100.00` with a constant variable
+src\campusshop\pricing.py:72:49: PLR2004 Magic value used in comparison, consider replacing `200.00` with a constant variable
+src\campusshop\pricing.py:78:9: SIM108 Use ternary operator `shipping = 0.0 if running >= 100.0 or customer_type == "STAFF" else 7.5` instead of `if`-`else`-block
+src\campusshop\pricing.py:78:23: PLR2004 Magic value used in comparison, consider replacing `100.00` with a constant variable
+src\campusshop\service.py:24:66: PLR2004 Magic value used in comparison, consider replacing `20` with a constant variable
+src\campusshop\service.py:61:80: PLR2004 Magic value used in comparison, consider replacing `50` with a constant variable
+Found 11 errors.
+3 unsafe fixes available with `--fix --unsafe-fixes`.
