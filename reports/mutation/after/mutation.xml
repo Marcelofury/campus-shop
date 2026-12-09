@@ -1,0 +1,1103 @@
+﻿<?xml version="1.0" ?>
+<testsuites disabled="0" errors="0" failures="42" tests="198" time="0.0">
+	<testsuite disabled="0" errors="0" failures="42" name="mutmut" skipped="0" tests="198" time="0">
+		<testcase name="Mutant #1" file="src/campusshop/pricing.py" line="5">
+			<system-out>DISCOUNT_RATES = {"GUEST": 0.0, "STUDENT": 0.10, "STAFF": 0.05}</system-out>
+		</testcase>
+		<testcase name="Mutant #2" file="src/campusshop/pricing.py" line="5">
+			<system-out>DISCOUNT_RATES = {"GUEST": 0.0, "STUDENT": 0.10, "STAFF": 0.05}</system-out>
+		</testcase>
+		<testcase name="Mutant #3" file="src/campusshop/pricing.py" line="5">
+			<system-out>DISCOUNT_RATES = {"GUEST": 0.0, "STUDENT": 0.10, "STAFF": 0.05}</system-out>
+		</testcase>
+		<testcase name="Mutant #4" file="src/campusshop/pricing.py" line="5">
+			<system-out>DISCOUNT_RATES = {"GUEST": 0.0, "STUDENT": 0.10, "STAFF": 0.05}</system-out>
+		</testcase>
+		<testcase name="Mutant #5" file="src/campusshop/pricing.py" line="5">
+			<system-out>DISCOUNT_RATES = {"GUEST": 0.0, "STUDENT": 0.10, "STAFF": 0.05}</system-out>
+		</testcase>
+		<testcase name="Mutant #6" file="src/campusshop/pricing.py" line="5">
+			<failure type="failure" message="bad_survived">--- src/campusshop/pricing.py
++++ src/campusshop/pricing.py
+@@ -2,7 +2,7 @@
+ 
+ from .loyalty import LoyaltyDiscount
+ 
+-DISCOUNT_RATES = {"GUEST": 0.0, "STUDENT": 0.10, "STAFF": 0.05}
++DISCOUNT_RATES = {"GUEST": 0.0, "STUDENT": 0.10, "STAFF": 1.05}
+ LOYALTY = LoyaltyDiscount()
+ 
+ 
+</failure>
+			<system-out>DISCOUNT_RATES = {"GUEST": 0.0, "STUDENT": 0.10, "STAFF": 0.05}</system-out>
+		</testcase>
+		<testcase name="Mutant #7" file="src/campusshop/pricing.py" line="5">
+			<system-out>DISCOUNT_RATES = {"GUEST": 0.0, "STUDENT": 0.10, "STAFF": 0.05}</system-out>
+		</testcase>
+		<testcase name="Mutant #8" file="src/campusshop/pricing.py" line="6">
+			<system-out>LOYALTY = LoyaltyDiscount()</system-out>
+		</testcase>
+		<testcase name="Mutant #9" file="src/campusshop/pricing.py" line="9">
+			<failure type="failure" message="bad_survived">--- src/campusshop/pricing.py
++++ src/campusshop/pricing.py
+@@ -6,7 +6,7 @@
+ LOYALTY = LoyaltyDiscount()
+ 
+ 
+-@dataclass(frozen=True)
++@dataclass(frozen=False)
+ class Pricing:
+     subtotal: float
+     customer_discount: float
+</failure>
+			<system-out>@dataclass(frozen=True)</system-out>
+		</testcase>
+		<testcase name="Mutant #10" file="src/campusshop/pricing.py" line="9">
+			<system-out>@dataclass(frozen=True)</system-out>
+		</testcase>
+		<testcase name="Mutant #11" file="src/campusshop/pricing.py" line="21">
+			<system-out>        subtotal = 0.0</system-out>
+		</testcase>
+		<testcase name="Mutant #12" file="src/campusshop/pricing.py" line="21">
+			<system-out>        subtotal = 0.0</system-out>
+		</testcase>
+		<testcase name="Mutant #13" file="src/campusshop/pricing.py" line="23">
+			<system-out>            subtotal += unit_price * quantity</system-out>
+		</testcase>
+		<testcase name="Mutant #14" file="src/campusshop/pricing.py" line="23">
+			<system-out>            subtotal += unit_price * quantity</system-out>
+		</testcase>
+		<testcase name="Mutant #15" file="src/campusshop/pricing.py" line="23">
+			<system-out>            subtotal += unit_price * quantity</system-out>
+		</testcase>
+		<testcase name="Mutant #16" file="src/campusshop/pricing.py" line="25">
+			<system-out>        running = subtotal</system-out>
+		</testcase>
+		<testcase name="Mutant #17" file="src/campusshop/pricing.py" line="26">
+			<system-out>        coupon_discount = 0.0</system-out>
+		</testcase>
+		<testcase name="Mutant #18" file="src/campusshop/pricing.py" line="26">
+			<system-out>        coupon_discount = 0.0</system-out>
+		</testcase>
+		<testcase name="Mutant #19" file="src/campusshop/pricing.py" line="27">
+			<system-out>        if coupon == "WELCOME5":</system-out>
+		</testcase>
+		<testcase name="Mutant #20" file="src/campusshop/pricing.py" line="27">
+			<system-out>        if coupon == "WELCOME5":</system-out>
+		</testcase>
+		<testcase name="Mutant #21" file="src/campusshop/pricing.py" line="28">
+			<system-out>            coupon_discount = 5.00</system-out>
+		</testcase>
+		<testcase name="Mutant #22" file="src/campusshop/pricing.py" line="28">
+			<system-out>            coupon_discount = 5.00</system-out>
+		</testcase>
+		<testcase name="Mutant #23" file="src/campusshop/pricing.py" line="29">
+			<system-out>        elif coupon == "BULK20":</system-out>
+		</testcase>
+		<testcase name="Mutant #24" file="src/campusshop/pricing.py" line="29">
+			<system-out>        elif coupon == "BULK20":</system-out>
+		</testcase>
+		<testcase name="Mutant #25" file="src/campusshop/pricing.py" line="30">
+			<failure type="failure" message="bad_survived">--- src/campusshop/pricing.py
++++ src/campusshop/pricing.py
+@@ -27,7 +27,7 @@
+         if coupon == "WELCOME5":
+             coupon_discount = 5.00
+         elif coupon == "BULK20":
+-            if subtotal &gt; 200.00:
++            if subtotal &gt;= 200.00:
+                 coupon_discount = running * 0.20
+         running -= coupon_discount
+ 
+</failure>
+			<system-out>            if subtotal &gt; 200.00:</system-out>
+		</testcase>
+		<testcase name="Mutant #26" file="src/campusshop/pricing.py" line="30">
+			<system-out>            if subtotal &gt; 200.00:</system-out>
+		</testcase>
+		<testcase name="Mutant #27" file="src/campusshop/pricing.py" line="31">
+			<system-out>                coupon_discount = running * 0.20</system-out>
+		</testcase>
+		<testcase name="Mutant #28" file="src/campusshop/pricing.py" line="31">
+			<system-out>                coupon_discount = running * 0.20</system-out>
+		</testcase>
+		<testcase name="Mutant #29" file="src/campusshop/pricing.py" line="31">
+			<system-out>                coupon_discount = running * 0.20</system-out>
+		</testcase>
+		<testcase name="Mutant #30" file="src/campusshop/pricing.py" line="32">
+			<system-out>        running -= coupon_discount</system-out>
+		</testcase>
+		<testcase name="Mutant #31" file="src/campusshop/pricing.py" line="32">
+			<system-out>        running -= coupon_discount</system-out>
+		</testcase>
+		<testcase name="Mutant #32" file="src/campusshop/pricing.py" line="34">
+			<system-out>        customer_discount = running * DISCOUNT_RATES[customer_type]</system-out>
+		</testcase>
+		<testcase name="Mutant #33" file="src/campusshop/pricing.py" line="34">
+			<system-out>        customer_discount = running * DISCOUNT_RATES[customer_type]</system-out>
+		</testcase>
+		<testcase name="Mutant #34" file="src/campusshop/pricing.py" line="35">
+			<system-out>        running -= customer_discount</system-out>
+		</testcase>
+		<testcase name="Mutant #35" file="src/campusshop/pricing.py" line="35">
+			<system-out>        running -= customer_discount</system-out>
+		</testcase>
+		<testcase name="Mutant #36" file="src/campusshop/pricing.py" line="36">
+			<failure type="failure" message="bad_survived">--- src/campusshop/pricing.py
++++ src/campusshop/pricing.py
+@@ -33,7 +33,7 @@
+ 
+         customer_discount = running * DISCOUNT_RATES[customer_type]
+         running -= customer_discount
+-        if running &lt; 0:
++        if running &lt;= 0:
+             running = 0.0
+ 
+         if running &gt; 100.00 or customer_type == "STAFF":
+</failure>
+			<system-out>        if running &lt; 0:</system-out>
+		</testcase>
+		<testcase name="Mutant #37" file="src/campusshop/pricing.py" line="36">
+			<failure type="failure" message="bad_survived">--- src/campusshop/pricing.py
++++ src/campusshop/pricing.py
+@@ -33,7 +33,7 @@
+ 
+         customer_discount = running * DISCOUNT_RATES[customer_type]
+         running -= customer_discount
+-        if running &lt; 0:
++        if running &lt; 1:
+             running = 0.0
+ 
+         if running &gt; 100.00 or customer_type == "STAFF":
+</failure>
+			<system-out>        if running &lt; 0:</system-out>
+		</testcase>
+		<testcase name="Mutant #38" file="src/campusshop/pricing.py" line="37">
+			<system-out>            running = 0.0</system-out>
+		</testcase>
+		<testcase name="Mutant #39" file="src/campusshop/pricing.py" line="37">
+			<system-out>            running = 0.0</system-out>
+		</testcase>
+		<testcase name="Mutant #40" file="src/campusshop/pricing.py" line="39">
+			<failure type="failure" message="bad_survived">--- src/campusshop/pricing.py
++++ src/campusshop/pricing.py
+@@ -36,7 +36,7 @@
+         if running &lt; 0:
+             running = 0.0
+ 
+-        if running &gt; 100.00 or customer_type == "STAFF":
++        if running &gt;= 100.00 or customer_type == "STAFF":
+             shipping = 0.0
+         else:
+             shipping = 7.50
+</failure>
+			<system-out>        if running &gt; 100.00 or customer_type == "STAFF":</system-out>
+		</testcase>
+		<testcase name="Mutant #41" file="src/campusshop/pricing.py" line="39">
+			<failure type="failure" message="bad_survived">--- src/campusshop/pricing.py
++++ src/campusshop/pricing.py
+@@ -36,7 +36,7 @@
+         if running &lt; 0:
+             running = 0.0
+ 
+-        if running &gt; 100.00 or customer_type == "STAFF":
++        if running &gt; 101.0 or customer_type == "STAFF":
+             shipping = 0.0
+         else:
+             shipping = 7.50
+</failure>
+			<system-out>        if running &gt; 100.00 or customer_type == "STAFF":</system-out>
+		</testcase>
+		<testcase name="Mutant #42" file="src/campusshop/pricing.py" line="39">
+			<system-out>        if running &gt; 100.00 or customer_type == "STAFF":</system-out>
+		</testcase>
+		<testcase name="Mutant #43" file="src/campusshop/pricing.py" line="39">
+			<system-out>        if running &gt; 100.00 or customer_type == "STAFF":</system-out>
+		</testcase>
+		<testcase name="Mutant #44" file="src/campusshop/pricing.py" line="39">
+			<system-out>        if running &gt; 100.00 or customer_type == "STAFF":</system-out>
+		</testcase>
+		<testcase name="Mutant #45" file="src/campusshop/pricing.py" line="40">
+			<system-out>            shipping = 0.0</system-out>
+		</testcase>
+		<testcase name="Mutant #46" file="src/campusshop/pricing.py" line="40">
+			<system-out>            shipping = 0.0</system-out>
+		</testcase>
+		<testcase name="Mutant #47" file="src/campusshop/pricing.py" line="42">
+			<system-out>            shipping = 7.50</system-out>
+		</testcase>
+		<testcase name="Mutant #48" file="src/campusshop/pricing.py" line="42">
+			<system-out>            shipping = 7.50</system-out>
+		</testcase>
+		<testcase name="Mutant #49" file="src/campusshop/pricing.py" line="45">
+			<failure type="failure" message="bad_survived">--- src/campusshop/pricing.py
++++ src/campusshop/pricing.py
+@@ -42,7 +42,7 @@
+             shipping = 7.50
+ 
+         return Pricing(
+-            subtotal=round(subtotal, 2),
++            subtotal=round(subtotal, 3),
+             customer_discount=round(customer_discount, 2),
+             coupon_discount=round(coupon_discount, 2),
+             shipping=shipping,
+</failure>
+			<system-out>            subtotal=round(subtotal, 2),</system-out>
+		</testcase>
+		<testcase name="Mutant #50" file="src/campusshop/pricing.py" line="46">
+			<failure type="failure" message="bad_survived">--- src/campusshop/pricing.py
++++ src/campusshop/pricing.py
+@@ -43,7 +43,7 @@
+ 
+         return Pricing(
+             subtotal=round(subtotal, 2),
+-            customer_discount=round(customer_discount, 2),
++            customer_discount=round(customer_discount, 3),
+             coupon_discount=round(coupon_discount, 2),
+             shipping=shipping,
+             total=round(running + shipping, 2),
+</failure>
+			<system-out>            customer_discount=round(customer_discount, 2),</system-out>
+		</testcase>
+		<testcase name="Mutant #51" file="src/campusshop/pricing.py" line="47">
+			<failure type="failure" message="bad_survived">--- src/campusshop/pricing.py
++++ src/campusshop/pricing.py
+@@ -44,7 +44,7 @@
+         return Pricing(
+             subtotal=round(subtotal, 2),
+             customer_discount=round(customer_discount, 2),
+-            coupon_discount=round(coupon_discount, 2),
++            coupon_discount=round(coupon_discount, 3),
+             shipping=shipping,
+             total=round(running + shipping, 2),
+         )
+</failure>
+			<system-out>            coupon_discount=round(coupon_discount, 2),</system-out>
+		</testcase>
+		<testcase name="Mutant #52" file="src/campusshop/pricing.py" line="49">
+			<system-out>            total=round(running + shipping, 2),</system-out>
+		</testcase>
+		<testcase name="Mutant #53" file="src/campusshop/pricing.py" line="49">
+			<failure type="failure" message="bad_survived">--- src/campusshop/pricing.py
++++ src/campusshop/pricing.py
+@@ -46,7 +46,7 @@
+             customer_discount=round(customer_discount, 2),
+             coupon_discount=round(coupon_discount, 2),
+             shipping=shipping,
+-            total=round(running + shipping, 2),
++            total=round(running + shipping, 3),
+         )
+ 
+     def calculate_total_with_loyalty(self, lines, customer_type, coupon=None) -&gt; Pricing:
+</failure>
+			<system-out>            total=round(running + shipping, 2),</system-out>
+		</testcase>
+		<testcase name="Mutant #54" file="src/campusshop/pricing.py" line="58">
+			<system-out>        subtotal = 0.0</system-out>
+		</testcase>
+		<testcase name="Mutant #55" file="src/campusshop/pricing.py" line="58">
+			<system-out>        subtotal = 0.0</system-out>
+		</testcase>
+		<testcase name="Mutant #56" file="src/campusshop/pricing.py" line="60">
+			<system-out>            subtotal += unit_price * quantity</system-out>
+		</testcase>
+		<testcase name="Mutant #57" file="src/campusshop/pricing.py" line="60">
+			<system-out>            subtotal += unit_price * quantity</system-out>
+		</testcase>
+		<testcase name="Mutant #58" file="src/campusshop/pricing.py" line="60">
+			<system-out>            subtotal += unit_price * quantity</system-out>
+		</testcase>
+		<testcase name="Mutant #59" file="src/campusshop/pricing.py" line="62">
+			<system-out>        running = subtotal</system-out>
+		</testcase>
+		<testcase name="Mutant #60" file="src/campusshop/pricing.py" line="63">
+			<system-out>        student_discount = running * DISCOUNT_RATES[customer_type]</system-out>
+		</testcase>
+		<testcase name="Mutant #61" file="src/campusshop/pricing.py" line="63">
+			<system-out>        student_discount = running * DISCOUNT_RATES[customer_type]</system-out>
+		</testcase>
+		<testcase name="Mutant #62" file="src/campusshop/pricing.py" line="64">
+			<system-out>        running -= student_discount</system-out>
+		</testcase>
+		<testcase name="Mutant #63" file="src/campusshop/pricing.py" line="64">
+			<system-out>        running -= student_discount</system-out>
+		</testcase>
+		<testcase name="Mutant #64" file="src/campusshop/pricing.py" line="65">
+			<system-out>        loyalty_discount = LOYALTY.amount(running)</system-out>
+		</testcase>
+		<testcase name="Mutant #65" file="src/campusshop/pricing.py" line="66">
+			<system-out>        running -= loyalty_discount</system-out>
+		</testcase>
+		<testcase name="Mutant #66" file="src/campusshop/pricing.py" line="66">
+			<system-out>        running -= loyalty_discount</system-out>
+		</testcase>
+		<testcase name="Mutant #67" file="src/campusshop/pricing.py" line="67">
+			<system-out>        customer_discount = student_discount + loyalty_discount</system-out>
+		</testcase>
+		<testcase name="Mutant #68" file="src/campusshop/pricing.py" line="67">
+			<system-out>        customer_discount = student_discount + loyalty_discount</system-out>
+		</testcase>
+		<testcase name="Mutant #69" file="src/campusshop/pricing.py" line="69">
+			<system-out>        coupon_discount = 0.0</system-out>
+		</testcase>
+		<testcase name="Mutant #70" file="src/campusshop/pricing.py" line="69">
+			<system-out>        coupon_discount = 0.0</system-out>
+		</testcase>
+		<testcase name="Mutant #71" file="src/campusshop/pricing.py" line="70">
+			<system-out>        if coupon == "WELCOME5":</system-out>
+		</testcase>
+		<testcase name="Mutant #72" file="src/campusshop/pricing.py" line="70">
+			<system-out>        if coupon == "WELCOME5":</system-out>
+		</testcase>
+		<testcase name="Mutant #73" file="src/campusshop/pricing.py" line="71">
+			<system-out>            coupon_discount = 5.00</system-out>
+		</testcase>
+		<testcase name="Mutant #74" file="src/campusshop/pricing.py" line="71">
+			<system-out>            coupon_discount = 5.00</system-out>
+		</testcase>
+		<testcase name="Mutant #75" file="src/campusshop/pricing.py" line="72">
+			<system-out>        elif coupon == "BULK20" and subtotal &gt;= 200.00:</system-out>
+		</testcase>
+		<testcase name="Mutant #76" file="src/campusshop/pricing.py" line="72">
+			<system-out>        elif coupon == "BULK20" and subtotal &gt;= 200.00:</system-out>
+		</testcase>
+		<testcase name="Mutant #77" file="src/campusshop/pricing.py" line="72">
+			<system-out>        elif coupon == "BULK20" and subtotal &gt;= 200.00:</system-out>
+		</testcase>
+		<testcase name="Mutant #78" file="src/campusshop/pricing.py" line="72">
+			<system-out>        elif coupon == "BULK20" and subtotal &gt;= 200.00:</system-out>
+		</testcase>
+		<testcase name="Mutant #79" file="src/campusshop/pricing.py" line="72">
+			<failure type="failure" message="bad_survived">--- src/campusshop/pricing.py
++++ src/campusshop/pricing.py
+@@ -69,7 +69,7 @@
+         coupon_discount = 0.0
+         if coupon == "WELCOME5":
+             coupon_discount = 5.00
+-        elif coupon == "BULK20" and subtotal &gt;= 200.00:
++        elif coupon == "BULK20" or subtotal &gt;= 200.00:
+             coupon_discount = running * 0.20
+         running -= coupon_discount
+         if running &lt; 0:
+</failure>
+			<system-out>        elif coupon == "BULK20" and subtotal &gt;= 200.00:</system-out>
+		</testcase>
+		<testcase name="Mutant #80" file="src/campusshop/pricing.py" line="73">
+			<system-out>            coupon_discount = running * 0.20</system-out>
+		</testcase>
+		<testcase name="Mutant #81" file="src/campusshop/pricing.py" line="73">
+			<system-out>            coupon_discount = running * 0.20</system-out>
+		</testcase>
+		<testcase name="Mutant #82" file="src/campusshop/pricing.py" line="73">
+			<system-out>            coupon_discount = running * 0.20</system-out>
+		</testcase>
+		<testcase name="Mutant #83" file="src/campusshop/pricing.py" line="74">
+			<system-out>        running -= coupon_discount</system-out>
+		</testcase>
+		<testcase name="Mutant #84" file="src/campusshop/pricing.py" line="74">
+			<system-out>        running -= coupon_discount</system-out>
+		</testcase>
+		<testcase name="Mutant #85" file="src/campusshop/pricing.py" line="75">
+			<failure type="failure" message="bad_survived">--- src/campusshop/pricing.py
++++ src/campusshop/pricing.py
+@@ -72,7 +72,7 @@
+         elif coupon == "BULK20" and subtotal &gt;= 200.00:
+             coupon_discount = running * 0.20
+         running -= coupon_discount
+-        if running &lt; 0:
++        if running &lt;= 0:
+             running = 0.0
+ 
+         if running &gt;= 100.00 or customer_type == "STAFF":
+</failure>
+			<system-out>        if running &lt; 0:</system-out>
+		</testcase>
+		<testcase name="Mutant #86" file="src/campusshop/pricing.py" line="75">
+			<failure type="failure" message="bad_survived">--- src/campusshop/pricing.py
++++ src/campusshop/pricing.py
+@@ -72,7 +72,7 @@
+         elif coupon == "BULK20" and subtotal &gt;= 200.00:
+             coupon_discount = running * 0.20
+         running -= coupon_discount
+-        if running &lt; 0:
++        if running &lt; 1:
+             running = 0.0
+ 
+         if running &gt;= 100.00 or customer_type == "STAFF":
+</failure>
+			<system-out>        if running &lt; 0:</system-out>
+		</testcase>
+		<testcase name="Mutant #87" file="src/campusshop/pricing.py" line="76">
+			<failure type="failure" message="bad_survived">--- src/campusshop/pricing.py
++++ src/campusshop/pricing.py
+@@ -73,7 +73,7 @@
+             coupon_discount = running * 0.20
+         running -= coupon_discount
+         if running &lt; 0:
+-            running = 0.0
++            running = 1.0
+ 
+         if running &gt;= 100.00 or customer_type == "STAFF":
+             shipping = 0.0
+</failure>
+			<system-out>            running = 0.0</system-out>
+		</testcase>
+		<testcase name="Mutant #88" file="src/campusshop/pricing.py" line="76">
+			<failure type="failure" message="bad_survived">--- src/campusshop/pricing.py
++++ src/campusshop/pricing.py
+@@ -73,7 +73,7 @@
+             coupon_discount = running * 0.20
+         running -= coupon_discount
+         if running &lt; 0:
+-            running = 0.0
++            running = None
+ 
+         if running &gt;= 100.00 or customer_type == "STAFF":
+             shipping = 0.0
+</failure>
+			<system-out>            running = 0.0</system-out>
+		</testcase>
+		<testcase name="Mutant #89" file="src/campusshop/pricing.py" line="78">
+			<failure type="failure" message="bad_survived">--- src/campusshop/pricing.py
++++ src/campusshop/pricing.py
+@@ -75,7 +75,7 @@
+         if running &lt; 0:
+             running = 0.0
+ 
+-        if running &gt;= 100.00 or customer_type == "STAFF":
++        if running &gt; 100.00 or customer_type == "STAFF":
+             shipping = 0.0
+         else:
+             shipping = 7.50
+</failure>
+			<system-out>        if running &gt;= 100.00 or customer_type == "STAFF":</system-out>
+		</testcase>
+		<testcase name="Mutant #90" file="src/campusshop/pricing.py" line="78">
+			<failure type="failure" message="bad_survived">--- src/campusshop/pricing.py
++++ src/campusshop/pricing.py
+@@ -75,7 +75,7 @@
+         if running &lt; 0:
+             running = 0.0
+ 
+-        if running &gt;= 100.00 or customer_type == "STAFF":
++        if running &gt;= 101.0 or customer_type == "STAFF":
+             shipping = 0.0
+         else:
+             shipping = 7.50
+</failure>
+			<system-out>        if running &gt;= 100.00 or customer_type == "STAFF":</system-out>
+		</testcase>
+		<testcase name="Mutant #91" file="src/campusshop/pricing.py" line="78">
+			<system-out>        if running &gt;= 100.00 or customer_type == "STAFF":</system-out>
+		</testcase>
+		<testcase name="Mutant #92" file="src/campusshop/pricing.py" line="78">
+			<failure type="failure" message="bad_survived">--- src/campusshop/pricing.py
++++ src/campusshop/pricing.py
+@@ -75,7 +75,7 @@
+         if running &lt; 0:
+             running = 0.0
+ 
+-        if running &gt;= 100.00 or customer_type == "STAFF":
++        if running &gt;= 100.00 or customer_type == "XXSTAFFXX":
+             shipping = 0.0
+         else:
+             shipping = 7.50
+</failure>
+			<system-out>        if running &gt;= 100.00 or customer_type == "STAFF":</system-out>
+		</testcase>
+		<testcase name="Mutant #93" file="src/campusshop/pricing.py" line="78">
+			<system-out>        if running &gt;= 100.00 or customer_type == "STAFF":</system-out>
+		</testcase>
+		<testcase name="Mutant #94" file="src/campusshop/pricing.py" line="79">
+			<system-out>            shipping = 0.0</system-out>
+		</testcase>
+		<testcase name="Mutant #95" file="src/campusshop/pricing.py" line="79">
+			<system-out>            shipping = 0.0</system-out>
+		</testcase>
+		<testcase name="Mutant #96" file="src/campusshop/pricing.py" line="81">
+			<system-out>            shipping = 7.50</system-out>
+		</testcase>
+		<testcase name="Mutant #97" file="src/campusshop/pricing.py" line="81">
+			<system-out>            shipping = 7.50</system-out>
+		</testcase>
+		<testcase name="Mutant #98" file="src/campusshop/pricing.py" line="84">
+			<failure type="failure" message="bad_survived">--- src/campusshop/pricing.py
++++ src/campusshop/pricing.py
+@@ -81,7 +81,7 @@
+             shipping = 7.50
+ 
+         return Pricing(
+-            subtotal=round(subtotal, 2),
++            subtotal=round(subtotal, 3),
+             customer_discount=round(customer_discount, 2),
+             coupon_discount=round(coupon_discount, 2),
+             shipping=shipping,
+</failure>
+			<system-out>            subtotal=round(subtotal, 2),</system-out>
+		</testcase>
+		<testcase name="Mutant #99" file="src/campusshop/pricing.py" line="85">
+			<failure type="failure" message="bad_survived">--- src/campusshop/pricing.py
++++ src/campusshop/pricing.py
+@@ -82,7 +82,7 @@
+ 
+         return Pricing(
+             subtotal=round(subtotal, 2),
+-            customer_discount=round(customer_discount, 2),
++            customer_discount=round(customer_discount, 3),
+             coupon_discount=round(coupon_discount, 2),
+             shipping=shipping,
+             total=round(running + shipping, 2),
+</failure>
+			<system-out>            customer_discount=round(customer_discount, 2),</system-out>
+		</testcase>
+		<testcase name="Mutant #100" file="src/campusshop/pricing.py" line="86">
+			<failure type="failure" message="bad_survived">--- src/campusshop/pricing.py
++++ src/campusshop/pricing.py
+@@ -83,7 +83,7 @@
+         return Pricing(
+             subtotal=round(subtotal, 2),
+             customer_discount=round(customer_discount, 2),
+-            coupon_discount=round(coupon_discount, 2),
++            coupon_discount=round(coupon_discount, 3),
+             shipping=shipping,
+             total=round(running + shipping, 2),
+         )
+</failure>
+			<system-out>            coupon_discount=round(coupon_discount, 2),</system-out>
+		</testcase>
+		<testcase name="Mutant #101" file="src/campusshop/pricing.py" line="88">
+			<system-out>            total=round(running + shipping, 2),</system-out>
+		</testcase>
+		<testcase name="Mutant #102" file="src/campusshop/pricing.py" line="88">
+			<failure type="failure" message="bad_survived">--- src/campusshop/pricing.py
++++ src/campusshop/pricing.py
+@@ -85,6 +85,6 @@
+             customer_discount=round(customer_discount, 2),
+             coupon_discount=round(coupon_discount, 2),
+             shipping=shipping,
+-            total=round(running + shipping, 2),
++            total=round(running + shipping, 3),
+         )
+ 
+</failure>
+			<system-out>            total=round(running + shipping, 2),</system-out>
+		</testcase>
+		<testcase name="Mutant #103" file="src/campusshop/service.py" line="12">
+			<system-out>        self.payment_gateway = payment_gateway</system-out>
+		</testcase>
+		<testcase name="Mutant #104" file="src/campusshop/service.py" line="13">
+			<system-out>        self.inventory = inventory</system-out>
+		</testcase>
+		<testcase name="Mutant #105" file="src/campusshop/service.py" line="14">
+			<system-out>        self.coupons = coupons</system-out>
+		</testcase>
+		<testcase name="Mutant #106" file="src/campusshop/service.py" line="15">
+			<system-out>        self.calculator = calculator or PricingCalculator()</system-out>
+		</testcase>
+		<testcase name="Mutant #107" file="src/campusshop/service.py" line="15">
+			<system-out>        self.calculator = calculator or PricingCalculator()</system-out>
+		</testcase>
+		<testcase name="Mutant #108" file="src/campusshop/service.py" line="16">
+			<system-out>        self.loyalty = LoyaltyDiscount()</system-out>
+		</testcase>
+		<testcase name="Mutant #109" file="src/campusshop/service.py" line="17">
+			<system-out>        self._orders = {}</system-out>
+		</testcase>
+		<testcase name="Mutant #110" file="src/campusshop/service.py" line="18">
+			<system-out>        self._ids = itertools.count(1001)</system-out>
+		</testcase>
+		<testcase name="Mutant #111" file="src/campusshop/service.py" line="18">
+			<system-out>        self._ids = itertools.count(1001)</system-out>
+		</testcase>
+		<testcase name="Mutant #112" file="src/campusshop/service.py" line="22">
+			<system-out>        if customer_type not in DISCOUNT_RATES:</system-out>
+		</testcase>
+		<testcase name="Mutant #113" file="src/campusshop/service.py" line="23">
+			<failure type="failure" message="bad_survived">--- src/campusshop/service.py
++++ src/campusshop/service.py
+@@ -20,7 +20,7 @@
+     # ---- creation -------------------------------------------------
+     def create_order(self, customer_id, customer_type, items, coupon=None):
+         if customer_type not in DISCOUNT_RATES:
+-            raise ValidationError("customer_type must be GUEST, STUDENT or STAFF")
++            raise ValidationError("XXcustomer_type must be GUEST, STUDENT or STAFFXX")
+         if not isinstance(items, list) or not 1 &lt;= len(items) &lt;= 20:
+             raise ValidationError("an order must have between 1 and 20 items")
+         for item in items:
+</failure>
+			<system-out>            raise ValidationError("customer_type must be GUEST, STUDENT or STAFF")</system-out>
+		</testcase>
+		<testcase name="Mutant #114" file="src/campusshop/service.py" line="24">
+			<system-out>        if not isinstance(items, list) or not 1 &lt;= len(items) &lt;= 20:</system-out>
+		</testcase>
+		<testcase name="Mutant #115" file="src/campusshop/service.py" line="24">
+			<system-out>        if not isinstance(items, list) or not 1 &lt;= len(items) &lt;= 20:</system-out>
+		</testcase>
+		<testcase name="Mutant #116" file="src/campusshop/service.py" line="24">
+			<system-out>        if not isinstance(items, list) or not 1 &lt;= len(items) &lt;= 20:</system-out>
+		</testcase>
+		<testcase name="Mutant #117" file="src/campusshop/service.py" line="24">
+			<system-out>        if not isinstance(items, list) or not 1 &lt;= len(items) &lt;= 20:</system-out>
+		</testcase>
+		<testcase name="Mutant #118" file="src/campusshop/service.py" line="24">
+			<system-out>        if not isinstance(items, list) or not 1 &lt;= len(items) &lt;= 20:</system-out>
+		</testcase>
+		<testcase name="Mutant #119" file="src/campusshop/service.py" line="24">
+			<failure type="failure" message="bad_survived">--- src/campusshop/service.py
++++ src/campusshop/service.py
+@@ -21,7 +21,7 @@
+     def create_order(self, customer_id, customer_type, items, coupon=None):
+         if customer_type not in DISCOUNT_RATES:
+             raise ValidationError("customer_type must be GUEST, STUDENT or STAFF")
+-        if not isinstance(items, list) or not 1 &lt;= len(items) &lt;= 20:
++        if not isinstance(items, list) or not 1 &lt;= len(items) &lt;= 21:
+             raise ValidationError("an order must have between 1 and 20 items")
+         for item in items:
+             self._validate_item(item)
+</failure>
+			<system-out>        if not isinstance(items, list) or not 1 &lt;= len(items) &lt;= 20:</system-out>
+		</testcase>
+		<testcase name="Mutant #120" file="src/campusshop/service.py" line="24">
+			<failure type="failure" message="bad_survived">--- src/campusshop/service.py
++++ src/campusshop/service.py
+@@ -21,7 +21,7 @@
+     def create_order(self, customer_id, customer_type, items, coupon=None):
+         if customer_type not in DISCOUNT_RATES:
+             raise ValidationError("customer_type must be GUEST, STUDENT or STAFF")
+-        if not isinstance(items, list) or not 1 &lt;= len(items) &lt;= 20:
++        if not isinstance(items, list) and not 1 &lt;= len(items) &lt;= 20:
+             raise ValidationError("an order must have between 1 and 20 items")
+         for item in items:
+             self._validate_item(item)
+</failure>
+			<system-out>        if not isinstance(items, list) or not 1 &lt;= len(items) &lt;= 20:</system-out>
+		</testcase>
+		<testcase name="Mutant #121" file="src/campusshop/service.py" line="25">
+			<failure type="failure" message="bad_survived">--- src/campusshop/service.py
++++ src/campusshop/service.py
+@@ -22,7 +22,7 @@
+         if customer_type not in DISCOUNT_RATES:
+             raise ValidationError("customer_type must be GUEST, STUDENT or STAFF")
+         if not isinstance(items, list) or not 1 &lt;= len(items) &lt;= 20:
+-            raise ValidationError("an order must have between 1 and 20 items")
++            raise ValidationError("XXan order must have between 1 and 20 itemsXX")
+         for item in items:
+             self._validate_item(item)
+         coupon = coupon or None
+</failure>
+			<system-out>            raise ValidationError("an order must have between 1 and 20 items")</system-out>
+		</testcase>
+		<testcase name="Mutant #122" file="src/campusshop/service.py" line="28">
+			<system-out>        coupon = coupon or None</system-out>
+		</testcase>
+		<testcase name="Mutant #123" file="src/campusshop/service.py" line="28">
+			<system-out>        coupon = coupon or None</system-out>
+		</testcase>
+		<testcase name="Mutant #124" file="src/campusshop/service.py" line="29">
+			<system-out>        if coupon is not None and not self.coupons.exists(coupon):</system-out>
+		</testcase>
+		<testcase name="Mutant #125" file="src/campusshop/service.py" line="29">
+			<system-out>        if coupon is not None and not self.coupons.exists(coupon):</system-out>
+		</testcase>
+		<testcase name="Mutant #126" file="src/campusshop/service.py" line="29">
+			<system-out>        if coupon is not None and not self.coupons.exists(coupon):</system-out>
+		</testcase>
+		<testcase name="Mutant #127" file="src/campusshop/service.py" line="30">
+			<failure type="failure" message="bad_survived">--- src/campusshop/service.py
++++ src/campusshop/service.py
+@@ -27,7 +27,7 @@
+             self._validate_item(item)
+         coupon = coupon or None
+         if coupon is not None and not self.coupons.exists(coupon):
+-            raise ValidationError("unknown coupon")
++            raise ValidationError("XXunknown couponXX")
+ 
+         lines = self._resolve_lines(items)
+         price_lines = [(price, qty) for _, price, qty in lines]
+</failure>
+			<system-out>            raise ValidationError("unknown coupon")</system-out>
+		</testcase>
+		<testcase name="Mutant #128" file="src/campusshop/service.py" line="32">
+			<system-out>        lines = self._resolve_lines(items)</system-out>
+		</testcase>
+		<testcase name="Mutant #129" file="src/campusshop/service.py" line="33">
+			<system-out>        price_lines = [(price, qty) for _, price, qty in lines]</system-out>
+		</testcase>
+		<testcase name="Mutant #130" file="src/campusshop/service.py" line="34">
+			<system-out>        total_units = sum(qty for _, _, qty in lines)</system-out>
+		</testcase>
+		<testcase name="Mutant #131" file="src/campusshop/service.py" line="37">
+			<system-out>                price_lines, customer_type, coupon)</system-out>
+		</testcase>
+		<testcase name="Mutant #132" file="src/campusshop/service.py" line="40">
+			<system-out>                price_lines, customer_type, coupon)</system-out>
+		</testcase>
+		<testcase name="Mutant #133" file="src/campusshop/service.py" line="43">
+			<system-out>            id=f"ORD-{next(self._ids)}",</system-out>
+		</testcase>
+		<testcase name="Mutant #134" file="src/campusshop/service.py" line="46">
+			<system-out>            items=[{"sku": sku, "quantity": qty, "unit_price": price}</system-out>
+		</testcase>
+		<testcase name="Mutant #135" file="src/campusshop/service.py" line="46">
+			<system-out>            items=[{"sku": sku, "quantity": qty, "unit_price": price}</system-out>
+		</testcase>
+		<testcase name="Mutant #136" file="src/campusshop/service.py" line="46">
+			<system-out>            items=[{"sku": sku, "quantity": qty, "unit_price": price}</system-out>
+		</testcase>
+		<testcase name="Mutant #137" file="src/campusshop/service.py" line="50">
+			<system-out>        )</system-out>
+		</testcase>
+		<testcase name="Mutant #138" file="src/campusshop/service.py" line="51">
+			<system-out>        self._orders[order.id] = order</system-out>
+		</testcase>
+		<testcase name="Mutant #139" file="src/campusshop/service.py" line="52">
+			<system-out>        if coupon is not None:</system-out>
+		</testcase>
+		<testcase name="Mutant #140" file="src/campusshop/service.py" line="56">
+			<system-out>    @staticmethod</system-out>
+		</testcase>
+		<testcase name="Mutant #141" file="src/campusshop/service.py" line="58">
+			<system-out>        if not isinstance(item, dict) or not isinstance(item.get("sku"), str):</system-out>
+		</testcase>
+		<testcase name="Mutant #142" file="src/campusshop/service.py" line="58">
+			<system-out>        if not isinstance(item, dict) or not isinstance(item.get("sku"), str):</system-out>
+		</testcase>
+		<testcase name="Mutant #143" file="src/campusshop/service.py" line="58">
+			<system-out>        if not isinstance(item, dict) or not isinstance(item.get("sku"), str):</system-out>
+		</testcase>
+		<testcase name="Mutant #144" file="src/campusshop/service.py" line="58">
+			<system-out>        if not isinstance(item, dict) or not isinstance(item.get("sku"), str):</system-out>
+		</testcase>
+		<testcase name="Mutant #145" file="src/campusshop/service.py" line="59">
+			<failure type="failure" message="bad_survived">--- src/campusshop/service.py
++++ src/campusshop/service.py
+@@ -56,7 +56,7 @@
+     @staticmethod
+     def _validate_item(item):
+         if not isinstance(item, dict) or not isinstance(item.get("sku"), str):
+-            raise ValidationError("each item needs a sku")
++            raise ValidationError("XXeach item needs a skuXX")
+         qty = item.get("quantity")
+         if isinstance(qty, bool) or not isinstance(qty, int) or not 1 &lt;= qty &lt; 50:
+             raise ValidationError("quantity must be between 1 and 50")
+</failure>
+			<system-out>            raise ValidationError("each item needs a sku")</system-out>
+		</testcase>
+		<testcase name="Mutant #146" file="src/campusshop/service.py" line="60">
+			<system-out>        qty = item.get("quantity")</system-out>
+		</testcase>
+		<testcase name="Mutant #147" file="src/campusshop/service.py" line="60">
+			<system-out>        qty = item.get("quantity")</system-out>
+		</testcase>
+		<testcase name="Mutant #148" file="src/campusshop/service.py" line="61">
+			<system-out>        if isinstance(qty, bool) or not isinstance(qty, int) or not 1 &lt;= qty &lt; 50:</system-out>
+		</testcase>
+		<testcase name="Mutant #149" file="src/campusshop/service.py" line="61">
+			<system-out>        if isinstance(qty, bool) or not isinstance(qty, int) or not 1 &lt;= qty &lt; 50:</system-out>
+		</testcase>
+		<testcase name="Mutant #150" file="src/campusshop/service.py" line="61">
+			<system-out>        if isinstance(qty, bool) or not isinstance(qty, int) or not 1 &lt;= qty &lt; 50:</system-out>
+		</testcase>
+		<testcase name="Mutant #151" file="src/campusshop/service.py" line="61">
+			<system-out>        if isinstance(qty, bool) or not isinstance(qty, int) or not 1 &lt;= qty &lt; 50:</system-out>
+		</testcase>
+		<testcase name="Mutant #152" file="src/campusshop/service.py" line="61">
+			<failure type="failure" message="bad_survived">--- src/campusshop/service.py
++++ src/campusshop/service.py
+@@ -58,7 +58,7 @@
+         if not isinstance(item, dict) or not isinstance(item.get("sku"), str):
+             raise ValidationError("each item needs a sku")
+         qty = item.get("quantity")
+-        if isinstance(qty, bool) or not isinstance(qty, int) or not 1 &lt;= qty &lt; 50:
++        if isinstance(qty, bool) or not isinstance(qty, int) or not 1 &lt;= qty &lt;= 50:
+             raise ValidationError("quantity must be between 1 and 50")
+ 
+     def _resolve_lines(self, items):
+</failure>
+			<system-out>        if isinstance(qty, bool) or not isinstance(qty, int) or not 1 &lt;= qty &lt; 50:</system-out>
+		</testcase>
+		<testcase name="Mutant #153" file="src/campusshop/service.py" line="61">
+			<failure type="failure" message="bad_survived">--- src/campusshop/service.py
++++ src/campusshop/service.py
+@@ -58,7 +58,7 @@
+         if not isinstance(item, dict) or not isinstance(item.get("sku"), str):
+             raise ValidationError("each item needs a sku")
+         qty = item.get("quantity")
+-        if isinstance(qty, bool) or not isinstance(qty, int) or not 1 &lt;= qty &lt; 50:
++        if isinstance(qty, bool) or not isinstance(qty, int) or not 1 &lt;= qty &lt; 51:
+             raise ValidationError("quantity must be between 1 and 50")
+ 
+     def _resolve_lines(self, items):
+</failure>
+			<system-out>        if isinstance(qty, bool) or not isinstance(qty, int) or not 1 &lt;= qty &lt; 50:</system-out>
+		</testcase>
+		<testcase name="Mutant #154" file="src/campusshop/service.py" line="61">
+			<failure type="failure" message="bad_survived">--- src/campusshop/service.py
++++ src/campusshop/service.py
+@@ -58,7 +58,7 @@
+         if not isinstance(item, dict) or not isinstance(item.get("sku"), str):
+             raise ValidationError("each item needs a sku")
+         qty = item.get("quantity")
+-        if isinstance(qty, bool) or not isinstance(qty, int) or not 1 &lt;= qty &lt; 50:
++        if isinstance(qty, bool) and not isinstance(qty, int) or not 1 &lt;= qty &lt; 50:
+             raise ValidationError("quantity must be between 1 and 50")
+ 
+     def _resolve_lines(self, items):
+</failure>
+			<system-out>        if isinstance(qty, bool) or not isinstance(qty, int) or not 1 &lt;= qty &lt; 50:</system-out>
+		</testcase>
+		<testcase name="Mutant #155" file="src/campusshop/service.py" line="62">
+			<failure type="failure" message="bad_survived">--- src/campusshop/service.py
++++ src/campusshop/service.py
+@@ -59,7 +59,7 @@
+             raise ValidationError("each item needs a sku")
+         qty = item.get("quantity")
+         if isinstance(qty, bool) or not isinstance(qty, int) or not 1 &lt;= qty &lt; 50:
+-            raise ValidationError("quantity must be between 1 and 50")
++            raise ValidationError("XXquantity must be between 1 and 50XX")
+ 
+     def _resolve_lines(self, items):
+         lines = []
+</failure>
+			<system-out>            raise ValidationError("quantity must be between 1 and 50")</system-out>
+		</testcase>
+		<testcase name="Mutant #156" file="src/campusshop/service.py" line="65">
+			<system-out>        lines = []</system-out>
+		</testcase>
+		<testcase name="Mutant #157" file="src/campusshop/service.py" line="67">
+			<system-out>            prices = [self.inventory.get_price(i["sku"]) for i in items]</system-out>
+		</testcase>
+		<testcase name="Mutant #158" file="src/campusshop/service.py" line="67">
+			<system-out>            prices = [self.inventory.get_price(i["sku"]) for i in items]</system-out>
+		</testcase>
+		<testcase name="Mutant #159" file="src/campusshop/service.py" line="68">
+			<system-out>            price = prices[index]</system-out>
+		</testcase>
+		<testcase name="Mutant #160" file="src/campusshop/service.py" line="69">
+			<system-out>            if price is None:</system-out>
+		</testcase>
+		<testcase name="Mutant #161" file="src/campusshop/service.py" line="70">
+			<failure type="failure" message="bad_survived">--- src/campusshop/service.py
++++ src/campusshop/service.py
+@@ -67,7 +67,7 @@
+             prices = [self.inventory.get_price(i["sku"]) for i in items]
+             price = prices[index]
+             if price is None:
+-                raise ValidationError(f"unknown sku {item['sku']}")
++                raise ValidationError(f"unknown sku {item['XXskuXX']}")
+             lines.append((item["sku"], price, item["quantity"]))
+         return lines
+ 
+</failure>
+			<system-out>                raise ValidationError(f"unknown sku {item['sku']}")</system-out>
+		</testcase>
+		<testcase name="Mutant #162" file="src/campusshop/service.py" line="70">
+			<failure type="failure" message="bad_survived">--- src/campusshop/service.py
++++ src/campusshop/service.py
+@@ -67,7 +67,7 @@
+             prices = [self.inventory.get_price(i["sku"]) for i in items]
+             price = prices[index]
+             if price is None:
+-                raise ValidationError(f"unknown sku {item['sku']}")
++                raise ValidationError(f"XXunknown sku {item['sku']}XX")
+             lines.append((item["sku"], price, item["quantity"]))
+         return lines
+ 
+</failure>
+			<system-out>                raise ValidationError(f"unknown sku {item['sku']}")</system-out>
+		</testcase>
+		<testcase name="Mutant #163" file="src/campusshop/service.py" line="71">
+			<system-out>            lines.append((item["sku"], price, item["quantity"]))</system-out>
+		</testcase>
+		<testcase name="Mutant #164" file="src/campusshop/service.py" line="71">
+			<system-out>            lines.append((item["sku"], price, item["quantity"]))</system-out>
+		</testcase>
+		<testcase name="Mutant #165" file="src/campusshop/service.py" line="79">
+			<system-out>        order = self._orders.get(order_id)</system-out>
+		</testcase>
+		<testcase name="Mutant #166" file="src/campusshop/service.py" line="80">
+			<system-out>        if order is None:</system-out>
+		</testcase>
+		<testcase name="Mutant #167" file="src/campusshop/service.py" line="81">
+			<failure type="failure" message="bad_survived">--- src/campusshop/service.py
++++ src/campusshop/service.py
+@@ -78,7 +78,7 @@
+     def _find(self, order_id):
+         order = self._orders.get(order_id)
+         if order is None:
+-            raise NotFoundError("order not found")
++            raise NotFoundError("XXorder not foundXX")
+         return order
+ 
+     def _owned(self, order_id, customer_id):
+</failure>
+			<system-out>            raise NotFoundError("order not found")</system-out>
+		</testcase>
+		<testcase name="Mutant #168" file="src/campusshop/service.py" line="85">
+			<system-out>        order = self._find(order_id)</system-out>
+		</testcase>
+		<testcase name="Mutant #169" file="src/campusshop/service.py" line="86">
+			<system-out>        if order.customer_id != customer_id:</system-out>
+		</testcase>
+		<testcase name="Mutant #170" file="src/campusshop/service.py" line="87">
+			<failure type="failure" message="bad_survived">--- src/campusshop/service.py
++++ src/campusshop/service.py
+@@ -84,7 +84,7 @@
+     def _owned(self, order_id, customer_id):
+         order = self._find(order_id)
+         if order.customer_id != customer_id:
+-            raise NotFoundError("order not found")
++            raise NotFoundError("XXorder not foundXX")
+         return order
+ 
+     # ---- life cycle -----------------------------------------------
+</failure>
+			<system-out>            raise NotFoundError("order not found")</system-out>
+		</testcase>
+		<testcase name="Mutant #171" file="src/campusshop/service.py" line="92">
+			<system-out>        order = self._owned(order_id, customer_id)</system-out>
+		</testcase>
+		<testcase name="Mutant #172" file="src/campusshop/service.py" line="93">
+			<system-out>        if order.status != models.CREATED:</system-out>
+		</testcase>
+		<testcase name="Mutant #173" file="src/campusshop/service.py" line="94">
+			<failure type="failure" message="bad_survived">--- src/campusshop/service.py
++++ src/campusshop/service.py
+@@ -91,7 +91,7 @@
+     def pay(self, order_id, customer_id):
+         order = self._owned(order_id, customer_id)
+         if order.status != models.CREATED:
+-            raise InvalidStateError(f"cannot pay an order that is {order.status}")
++            raise InvalidStateError(f"XXcannot pay an order that is {order.status}XX")
+         for item in order.items:
+             if item["quantity"] &gt; 1 and \
+                     self.inventory.get_stock(item["sku"]) &lt; item["quantity"]:
+</failure>
+			<system-out>            raise InvalidStateError(f"cannot pay an order that is {order.status}")</system-out>
+		</testcase>
+		<testcase name="Mutant #174" file="src/campusshop/service.py" line="96">
+			<system-out>            if item["quantity"] &gt; 1 and \</system-out>
+		</testcase>
+		<testcase name="Mutant #175" file="src/campusshop/service.py" line="96">
+			<system-out>            if item["quantity"] &gt; 1 and \</system-out>
+		</testcase>
+		<testcase name="Mutant #176" file="src/campusshop/service.py" line="96">
+			<system-out>            if item["quantity"] &gt; 1 and \</system-out>
+		</testcase>
+		<testcase name="Mutant #177" file="src/campusshop/service.py" line="97">
+			<system-out>                    self.inventory.get_stock(item["sku"]) &lt; item["quantity"]:</system-out>
+		</testcase>
+		<testcase name="Mutant #178" file="src/campusshop/service.py" line="97">
+			<system-out>                    self.inventory.get_stock(item["sku"]) &lt; item["quantity"]:</system-out>
+		</testcase>
+		<testcase name="Mutant #179" file="src/campusshop/service.py" line="97">
+			<system-out>                    self.inventory.get_stock(item["sku"]) &lt; item["quantity"]:</system-out>
+		</testcase>
+		<testcase name="Mutant #180" file="src/campusshop/service.py" line="97">
+			<system-out>                    self.inventory.get_stock(item["sku"]) &lt; item["quantity"]:</system-out>
+		</testcase>
+		<testcase name="Mutant #181" file="src/campusshop/service.py" line="98">
+			<system-out>                raise OutOfStockError(f"{item['sku']} is out of stock")</system-out>
+		</testcase>
+		<testcase name="Mutant #182" file="src/campusshop/service.py" line="98">
+			<failure type="failure" message="bad_survived">--- src/campusshop/service.py
++++ src/campusshop/service.py
+@@ -95,7 +95,7 @@
+         for item in order.items:
+             if item["quantity"] &gt; 1 and \
+                     self.inventory.get_stock(item["sku"]) &lt; item["quantity"]:
+-                raise OutOfStockError(f"{item['sku']} is out of stock")
++                raise OutOfStockError(f"XX{item['sku']} is out of stockXX")
+         order.payment_ref = self.payment_gateway.charge(order.id, order.pricing.total)
+         for item in order.items:
+             self.inventory.reduce_stock(item["sku"], item["quantity"])
+</failure>
+			<system-out>                raise OutOfStockError(f"{item['sku']} is out of stock")</system-out>
+		</testcase>
+		<testcase name="Mutant #183" file="src/campusshop/service.py" line="99">
+			<system-out>        order.payment_ref = self.payment_gateway.charge(order.id, order.pricing.total)</system-out>
+		</testcase>
+		<testcase name="Mutant #184" file="src/campusshop/service.py" line="101">
+			<system-out>            self.inventory.reduce_stock(item["sku"], item["quantity"])</system-out>
+		</testcase>
+		<testcase name="Mutant #185" file="src/campusshop/service.py" line="101">
+			<system-out>            self.inventory.reduce_stock(item["sku"], item["quantity"])</system-out>
+		</testcase>
+		<testcase name="Mutant #186" file="src/campusshop/service.py" line="102">
+			<system-out>        order.status = models.PAID</system-out>
+		</testcase>
+		<testcase name="Mutant #187" file="src/campusshop/service.py" line="106">
+			<system-out>        order = self._find(order_id)</system-out>
+		</testcase>
+		<testcase name="Mutant #188" file="src/campusshop/service.py" line="107">
+			<system-out>        if order.status != models.PAID:</system-out>
+		</testcase>
+		<testcase name="Mutant #189" file="src/campusshop/service.py" line="108">
+			<failure type="failure" message="bad_survived">--- src/campusshop/service.py
++++ src/campusshop/service.py
+@@ -105,7 +105,7 @@
+     def ship(self, order_id):
+         order = self._find(order_id)
+         if order.status != models.PAID:
+-            raise InvalidStateError(f"cannot ship an order that is {order.status}")
++            raise InvalidStateError(f"XXcannot ship an order that is {order.status}XX")
+         order.status = models.SHIPPED
+         return order
+ 
+</failure>
+			<system-out>            raise InvalidStateError(f"cannot ship an order that is {order.status}")</system-out>
+		</testcase>
+		<testcase name="Mutant #190" file="src/campusshop/service.py" line="109">
+			<system-out>        order.status = models.SHIPPED</system-out>
+		</testcase>
+		<testcase name="Mutant #191" file="src/campusshop/service.py" line="113">
+			<system-out>        order = self._find(order_id)</system-out>
+		</testcase>
+		<testcase name="Mutant #192" file="src/campusshop/service.py" line="114">
+			<system-out>        if order.status != models.SHIPPED:</system-out>
+		</testcase>
+		<testcase name="Mutant #193" file="src/campusshop/service.py" line="115">
+			<failure type="failure" message="bad_survived">--- src/campusshop/service.py
++++ src/campusshop/service.py
+@@ -112,7 +112,7 @@
+     def deliver(self, order_id):
+         order = self._find(order_id)
+         if order.status != models.SHIPPED:
+-            raise InvalidStateError(f"cannot deliver an order that is {order.status}")
++            raise InvalidStateError(f"XXcannot deliver an order that is {order.status}XX")
+         order.status = models.DELIVERED
+         return order
+ 
+</failure>
+			<system-out>            raise InvalidStateError(f"cannot deliver an order that is {order.status}")</system-out>
+		</testcase>
+		<testcase name="Mutant #194" file="src/campusshop/service.py" line="116">
+			<system-out>        order.status = models.DELIVERED</system-out>
+		</testcase>
+		<testcase name="Mutant #195" file="src/campusshop/service.py" line="120">
+			<system-out>        order = self._owned(order_id, customer_id)</system-out>
+		</testcase>
+		<testcase name="Mutant #196" file="src/campusshop/service.py" line="121">
+			<system-out>        if order.status not in (models.CREATED, models.PAID, models.SHIPPED):</system-out>
+		</testcase>
+		<testcase name="Mutant #197" file="src/campusshop/service.py" line="122">
+			<failure type="failure" message="bad_survived">--- src/campusshop/service.py
++++ src/campusshop/service.py
+@@ -119,7 +119,7 @@
+     def cancel(self, order_id, customer_id):
+         order = self._owned(order_id, customer_id)
+         if order.status not in (models.CREATED, models.PAID, models.SHIPPED):
+-            raise InvalidStateError(f"cannot cancel an order that is {order.status}")
++            raise InvalidStateError(f"XXcannot cancel an order that is {order.status}XX")
+         order.status = models.CANCELLED
+         return order
+ 
+</failure>
+			<system-out>            raise InvalidStateError(f"cannot cancel an order that is {order.status}")</system-out>
+		</testcase>
+		<testcase name="Mutant #198" file="src/campusshop/service.py" line="123">
+			<system-out>        order.status = models.CANCELLED</system-out>
+		</testcase>
+	</testsuite>
+</testsuites>
+

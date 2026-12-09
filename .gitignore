@@ -8,3 +8,4 @@ mutmut-cache
 
 *.docx
 reports/ci/
+mutants/

@@ -30,7 +30,7 @@ The job fails when either condition is true:
 - line coverage of the `campusshop` package is below **80%**
   (`--cov-fail-under=80`).
 
-Current status on the default branch: **92.74% line coverage**, 79 passed,
+Current status on the default branch: **93.82% line coverage**, 90 passed,
 14 expected failures, 0 unexpected failures. The 14 expected failures are
 `xfail(strict=True)` markers that document known seeded defects; a strict
 `xfail` also fails the suite if the behaviour is ever fixed without removing
@@ -57,14 +57,14 @@ Page Object.
 
 | Layer | Location | Tests | Notes |
 |-------|----------|-------|-------|
-| Unit and white-box (incl. smoke) | `tests/unit`, `tests/whitebox`, `tests/test_smoke.py` | 31 | Isolated, sub-second; test doubles for gateways |
+| Unit and white-box (incl. smoke) | `tests/unit`, `tests/whitebox`, `tests/test_smoke.py` | 42 | Isolated, sub-second; test doubles for gateways |
 | Black-box specification (API, in-process) | `tests/blackbox` | 43 | EP/BVA, decision table, state transitions; 12 strict `xfail` for seeded defects |
 | Integration | `tests/integration` | 16 | Flask client, wiring and `GET /orders/{id}` contract |
 | End-to-end (UI) | `tests/e2e` | 3 | Playwright + Page Object Model against a live server |
-| **Total** | | **93** | 79 passing, 14 expected failures |
+| **Total** | | **104** | 90 passing, 14 expected failures |
 
 The suite is bottom-heavy: unit, white-box and in-process black-box tests make
-up the fast base (74 of 93), integration adds realistic wiring, and only three
+up the fast base (85 of 104), integration adds realistic wiring, and only three
 slow browser journeys sit at the top. The black-box tests use the Flask test
 client rather than a browser, so they stay in the fast lower-middle of the
 pyramid instead of duplicating E2E cost.

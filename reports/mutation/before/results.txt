@@ -1,0 +1,16 @@
+﻿To apply a mutant on disk:
+    mutmut apply <id>
+
+To show a mutant:
+    mutmut show <id>
+
+
+Survived ≡ƒÖü (65)
+
+---- src/campusshop/pricing.py (26) ----
+
+6, 9, 25-26, 36-37, 40-41, 49-51, 53, 77-79, 85-90, 92, 98-100, 102
+
+---- src/campusshop/service.py (39) ----
+
+105, 110, 113, 118-123, 125, 127, 133, 136, 139, 144-145, 152-155, 161-162, 167, 170, 173, 178, 182, 187-198
