@@ -1,0 +1,96 @@
+powershell : Type     Name                                                                          # reqs      # 
+fails |    Avg     Min     Max    Med |   req/s  failures/s
+At line:1 char:1
++ powershell -NoProfile -ExecutionPolicy Bypass -File perf\run_perf.ps1 ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Type     Name  ...q/s  failures/s:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+--------|----------------------------------------------------------------------------|-------|-------------|-------|---
+----|-------|-------|--------|-----------
+GET      GET /orders/{id}                                                                2969     0(0.00%) |      8    
+   2     145      6 |   19.71        0.00
+POST     POST /orders                                                                     759     0(0.00%) |     18    
+   4     188     16 |    5.04        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|---
+----|-------|-------|--------|-----------
+         Aggregated                                                                      3728     0(0.00%) |     10    
+   2     188      7 |   24.75        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    
+80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------
+|------|------|------|------|------|------|------|------
+GET      GET /orders/{id}                                                                        6      8      9     
+10     14     19     33     54    120    145    145   2969
+POST     POST /orders                                                                           16     20     22     
+24     31     38     52     64    188    188    188    759
+--------|--------------------------------------------------------------------------------|--------|------|------|------
+|------|------|------|------|------|------|------|------
+         Aggregated                                                                              7     10     12     
+14     20     27     41     56    120    188    188   3728
+
+profile=load rss_mb=45.1 locust_exit=0
+Type     Name                                                                          # reqs      # fails |    Avg    
+ Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|---
+----|-------|-------|--------|-----------
+GET      GET /orders/{id}                                                                8147     0(0.00%) |     50    
+   2    1554     20 |   67.59        0.00
+POST     POST /orders                                                                    2490    15(0.60%) |    124    
+   6    1562     36 |   20.66        0.12
+--------|----------------------------------------------------------------------------|-------|-------------|-------|---
+----|-------|-------|--------|-----------
+         Aggregated                                                                     10637    15(0.14%) |     67    
+   2    1562     23 |   88.25        0.12
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    
+80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------
+|------|------|------|------|------|------|------|------
+GET      GET /orders/{id}                                                                       20     30     42     
+65    120    170    270    420   1500   1554   1554   8147
+POST     POST /orders                                                                           36     56     99    
+120    250    720   1200   1300   1500   1562   1562   2490
+--------|--------------------------------------------------------------------------------|--------|------|------|------
+|------|------|------|------|------|------|------|------
+         Aggregated                                                                             23     35     54     
+81    140    220    610   1000   1500   1562   1562  10637
+
+Error report
+# occurrences      Error                                                                                               
+------------------|----------------------------------------------------------------------------------------------------
+-----------------------------------------
+6                  POST POST /orders: create failed: 500 {"error":"internal error"}
+                                   
+9                  POST POST /orders: create failed: 400 {"error":"unknown coupon"}
+                                   
+------------------|----------------------------------------------------------------------------------------------------
+-----------------------------------------
+
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File "C:\Users\USER\Downloads\campusshop\.venv\Lib\site-packages\locust\stats.py", line 1176, in stats_writer
+    self._write_data_rows(now)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\USER\Downloads\campusshop\.venv\Lib\site-packages\locust\stats.py", line 1190, in _write_data_rows
+    self.requests_csv_filehandle.seek(self.requests_csv_data_start)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: I/O operation on closed file.
+2026-12-10T19:22:08Z <Greenlet at 0x2746d2ef1a0: <bound method StatsCSVFileWriter.stats_writer of 
+<locust.stats.StatsCSVFileWriter object at 0x000002746D3641A0>>> failed with ValueError
+
+[2026-12-10 22:22:08,255] top-g/CRITICAL/locust.main: Unhandled exception in greenlet: <Greenlet at 0x2746d2ef1a0: 
+<bound method StatsCSVFileWriter.stats_writer of <locust.stats.StatsCSVFileWriter object at 0x000002746D3641A0>>>
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File "C:\Users\USER\Downloads\campusshop\.venv\Lib\site-packages\locust\stats.py", line 1176, in stats_writer
+    self._write_data_rows(now)
+    ^^^^^^^
+  File "C:\Users\USER\Downloads\campusshop\.venv\Lib\site-packages\locust\stats.py", line 1190, in _write_data_rows
+    self.requests_csv_filehandle.seek(self.requests_csv_data_start)
+    ^^^^^^^^^^^^^^^
+ValueError: I/O operation on closed file.
+profile=stress rss_mb=49.2 locust_exit=1

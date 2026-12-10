@@ -8,4 +8,6 @@ mutmut-cache
 
 *.docx
 reports/ci/
+reports/perf/server.out.log
+reports/perf/server.err.log
 mutants/
