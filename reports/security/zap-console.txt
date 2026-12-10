@@ -1,0 +1,16 @@
+target=http://127.0.0.1:54366
+zap_api=http://127.0.0.1:8090
+zap_version=2.17.1
+GET /ui -> 200
+GET /health -> 200
+GET /products -> 200
+GET /products -> 200
+POST /orders -> 201
+GET /orders/ORD-1001 -> 200
+GET /orders/ORD-1001 -> 200
+POST /orders/ORD-1001/pay -> 200
+POST /orders -> 201
+GET /orders/ORD-9999 -> 404
+spider 0 finished at 100%
+passive scan finished, recordsToScan=0
+alert_instances=20 unique_alerts=5

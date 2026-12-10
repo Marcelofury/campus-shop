@@ -1,0 +1,58 @@
+{
+  "generated": "2026-12-10T19:41:59+00:00",
+  "url": "http://127.0.0.1:65373/ui",
+  "axe": {
+    "violations": 3,
+    "passes": 17,
+    "incomplete": 0,
+    "inapplicable": 72
+  },
+  "testEngine": {
+    "name": "axe-core",
+    "version": "4.10.2"
+  },
+  "viewportMeta": null,
+  "couponField": {
+    "labels": 0,
+    "ariaLabel": null,
+    "placeholder": "Coupon"
+  },
+  "landmarks": {
+    "main": false,
+    "ariaLive": 0,
+    "buttons": [
+      "Order",
+      "Pay",
+      "Cancel"
+    ]
+  },
+  "errorMessages": {
+    "invalidQuantity": "Error 400",
+    "unknownCoupon": "Error 400"
+  },
+  "duplicateSubmit": {
+    "postStatuses": [
+      201,
+      201
+    ],
+    "createdOrders": 2
+  },
+  "cancel": {
+    "statusBefore": "CREATED",
+    "statusAfter": "CANCELLED",
+    "dialogs": []
+  },
+  "mobile": {
+    "innerWidth": 981,
+    "innerHeight": 2123,
+    "screenWidth": 375,
+    "clientWidth": 980,
+    "scrollWidth": 981
+  },
+  "screenshots": [
+    "desktop.png",
+    "mobile.png",
+    "error-invalid-quantity.png",
+    "cancelled-order.png"
+  ]
+}

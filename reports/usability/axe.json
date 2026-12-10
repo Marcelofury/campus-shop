@@ -1,0 +1,163 @@
+{
+  "url": "http://127.0.0.1:65373/ui",
+  "testEngine": {
+    "name": "axe-core",
+    "version": "4.10.2"
+  },
+  "violations": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+      "tags": [
+        "cat.color",
+        "wcag2aa",
+        "wcag143",
+        "TTv5",
+        "TT13.c",
+        "EN-301-549",
+        "EN-9.1.4.3",
+        "ACT"
+      ],
+      "nodes": [
+        {
+          "target": [
+            "label[for=\"customer-id\"]"
+          ],
+          "html": "<label for=\"customer-id\">Customer ID</label>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.54 (foreground color: #888888, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            "label[for=\"customer-type\"]"
+          ],
+          "html": "<label for=\"customer-type\">Customer type</label>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.54 (foreground color: #888888, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            "label[for=\"sku\"]"
+          ],
+          "html": "<label for=\"sku\">Product</label>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.54 (foreground color: #888888, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            "label[for=\"quantity\"]"
+          ],
+          "html": "<label for=\"quantity\">Quantity</label>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.54 (foreground color: #888888, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+        }
+      ]
+    },
+    {
+      "id": "landmark-one-main",
+      "impact": "moderate",
+      "help": "Document should have one main landmark",
+      "description": "Ensure the document has a main landmark",
+      "tags": [
+        "cat.semantics",
+        "best-practice"
+      ],
+      "nodes": [
+        {
+          "target": [
+            "html"
+          ],
+          "html": "<html lang=\"en\">",
+          "failureSummary": "Fix all of the following:\n  Document does not have a main landmark"
+        }
+      ]
+    },
+    {
+      "id": "region",
+      "impact": "moderate",
+      "help": "All page content should be contained by landmarks",
+      "description": "Ensure all page content is contained by landmarks",
+      "tags": [
+        "cat.keyboard",
+        "best-practice"
+      ],
+      "nodes": [
+        {
+          "target": [
+            "h1"
+          ],
+          "html": "<h1>CampusShop</h1>",
+          "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+        },
+        {
+          "target": [
+            "label[for=\"customer-id\"]"
+          ],
+          "html": "<label for=\"customer-id\">Customer ID</label>",
+          "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+        },
+        {
+          "target": [
+            "#customer-id"
+          ],
+          "html": "<input id=\"customer-id\" value=\"alice\">",
+          "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+        },
+        {
+          "target": [
+            "label[for=\"customer-type\"]"
+          ],
+          "html": "<label for=\"customer-type\">Customer type</label>",
+          "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+        },
+        {
+          "target": [
+            "#customer-type"
+          ],
+          "html": "<select id=\"customer-type\">\n  <option>GUEST</option><option>STUDENT</option><option>STAFF</option>\n</select>",
+          "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+        },
+        {
+          "target": [
+            "label[for=\"sku\"]"
+          ],
+          "html": "<label for=\"sku\">Product</label>",
+          "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+        },
+        {
+          "target": [
+            "#sku"
+          ],
+          "html": "<select id=\"sku\"><option value=\"NOTEBOOK\">NOTEBOOK (4.00)</option><option value=\"MUG\">MUG (8.50)</option><option value=\"CAP\">CAP (12.00)</option><option value=\"TSHIRT\">TSHIRT (15.00)</option><option value=\"HOODIE\">HOODIE (45.00)</option></select>",
+          "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+        },
+        {
+          "target": [
+            "label[for=\"quantity\"]"
+          ],
+          "html": "<label for=\"quantity\">Quantity</label>",
+          "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+        },
+        {
+          "target": [
+            "#quantity"
+          ],
+          "html": "<input id=\"quantity\" type=\"number\" value=\"1\">",
+          "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+        },
+        {
+          "target": [
+            "#coupon"
+          ],
+          "html": "<input id=\"coupon\" placeholder=\"Coupon\">",
+          "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+        }
+      ]
+    }
+  ],
+  "incomplete": [],
+  "counts": {
+    "violations": 3,
+    "passes": 17,
+    "incomplete": 0,
+    "inapplicable": 72
+  }
+}

@@ -1,0 +1,255 @@
+{
+  "generated": "2026-12-10T19:41:04+00:00",
+  "base_url": "http://127.0.0.1:55313",
+  "summary": {
+    "total": 9,
+    "vulnerable": 8,
+    "passed": 1,
+    "by_category": {
+      "A01:2021 Broken Access Control": {
+        "total": 2,
+        "vulnerable": 2
+      },
+      "A03:2021 Injection": {
+        "total": 1,
+        "vulnerable": 1
+      },
+      "A04:2021 Insecure Design": {
+        "total": 2,
+        "vulnerable": 2
+      },
+      "A05:2021 Security Misconfiguration": {
+        "total": 3,
+        "vulnerable": 2
+      },
+      "A07:2021 Identification and Authentication Failures": {
+        "total": 1,
+        "vulnerable": 1
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "A01-IDOR",
+      "category": "A01:2021 Broken Access Control",
+      "title": "Cross-customer read of another customer's order",
+      "expected": "404 Not Found",
+      "request": {
+        "method": "GET",
+        "path": "/orders/ORD-1001",
+        "actor": "mallory"
+      },
+      "observed": {
+        "status": 200,
+        "body": {
+          "coupon": null,
+          "customer_id": "alice",
+          "customer_type": "STUDENT",
+          "id": "ORD-1001",
+          "items": [
+            {
+              "quantity": 1,
+              "sku": "NOTEBOOK",
+              "unit_price": 4.0
+            }
+          ],
+          "payment_ref": null,
+          "pricing": {
+            "coupon_discount": 0.0,
+            "customer_discount": 0.4,
+            "shipping": 7.5,
+            "subtotal": 4.0,
+            "total": 11.1
+          },
+          "status": "CREATED"
+        }
+      },
+      "verdict": "VULNERABLE",
+      "severity": "High",
+      "evidence": "mallory read alice's order ORD-1001 and received customer_id=alice",
+      "remediation": "Enforce ownership in OrderService.get_order and return 404 for a non-owner"
+    },
+    {
+      "id": "A01-SHIP",
+      "category": "A01:2021 Broken Access Control",
+      "title": "Unauthenticated back-office state change",
+      "expected": "401 Unauthorized (or 403 Forbidden)",
+      "request": {
+        "method": "POST",
+        "path": "/orders/ORD-1002/ship",
+        "actor": "anonymous"
+      },
+      "observed": {
+        "pay_status": 200,
+        "ship_status": 200,
+        "body": {
+          "coupon": null,
+          "customer_id": "alice",
+          "customer_type": "STUDENT",
+          "id": "ORD-1002",
+          "items": [
+            {
+              "quantity": 1,
+              "sku": "NOTEBOOK",
+              "unit_price": 4.0
+            }
+          ],
+          "payment_ref": "pay_ORD-1002",
+          "pricing": {
+            "coupon_discount": 0.0,
+            "customer_discount": 0.4,
+            "shipping": 7.5,
+            "subtotal": 4.0,
+            "total": 11.1
+          },
+          "status": "SHIPPED"
+        }
+      },
+      "verdict": "VULNERABLE",
+      "severity": "High",
+      "evidence": "An anonymous session with no X-Customer-Id shipped a PAID order",
+      "remediation": "Require an authenticated back-office role and omit ship/deliver from the public API"
+    },
+    {
+      "id": "A03-SQLI",
+      "category": "A03:2021 Injection",
+      "title": "SQL injection in coupon validation",
+      "expected": "400 unknown coupon",
+      "request": {
+        "method": "POST",
+        "path": "/orders",
+        "coupon": "x' OR '1'='1"
+      },
+      "observed": {
+        "status": 201,
+        "coupon": "x' OR '1'='1"
+      },
+      "verdict": "VULNERABLE",
+      "severity": "High",
+      "evidence": "A boolean-tautology coupon bypassed CouponRepository.exists and created an order",
+      "remediation": "Use a parameterized query (WHERE code = ?) and an allow-list; see DEF-01"
+    },
+    {
+      "id": "A04-COUPON-REUSE",
+      "category": "A04:2021 Insecure Design",
+      "title": "Single-use coupon can be reused by the same customer",
+      "expected": "Second order rejected with 400 (coupon already used)",
+      "request": {
+        "method": "POST",
+        "path": "/orders",
+        "coupon": "WELCOME5",
+        "repeats": 2
+      },
+      "observed": {
+        "first_status": 201,
+        "second_status": 201
+      },
+      "verdict": "VULNERABLE",
+      "severity": "Medium",
+      "evidence": "WELCOME5 was accepted twice for reusealice; the usage table is written but not checked",
+      "remediation": "Reject a coupon when CouponRepository.has_used is true; see DEF-05"
+    },
+    {
+      "id": "A04-RATE",
+      "category": "A04:2021 Insecure Design",
+      "title": "No anti-automation or rate limiting on order creation",
+      "expected": "429 Too Many Requests after a burst, with Retry-After",
+      "request": {
+        "method": "POST",
+        "path": "/orders",
+        "requests": 30,
+        "actor": "ratelimit"
+      },
+      "observed": {
+        "created": 30,
+        "throttled": 0
+      },
+      "verdict": "VULNERABLE",
+      "severity": "Medium",
+      "evidence": "30/30 rapid POSTs returned 201 and none returned 429; orders grow unbounded",
+      "remediation": "Add per-customer rate limiting and bound OrderService._orders retention"
+    },
+    {
+      "id": "A05-HEADERS",
+      "category": "A05:2021 Security Misconfiguration",
+      "title": "Missing security headers and server version disclosure",
+      "expected": "Security headers present and no Server version information",
+      "request": {
+        "method": "GET",
+        "path": "/ui"
+      },
+      "observed": {
+        "missing": [
+          "x-content-type-options",
+          "x-frame-options",
+          "content-security-policy",
+          "referrer-policy",
+          "permissions-policy"
+        ],
+        "server": "Werkzeug/3.1.9 Python/3.14.3"
+      },
+      "verdict": "VULNERABLE",
+      "severity": "Low",
+      "evidence": "Missing ['x-content-type-options', 'x-frame-options', 'content-security-policy', 'referrer-policy', 'permissions-policy']; Server header discloses 'Werkzeug/3.1.9 Python/3.14.3'",
+      "remediation": "Add X-Content-Type-Options, X-Frame-Options/CSP frame-ancestors, CSP, Referrer-Policy and Permissions-Policy; suppress the Server header"
+    },
+    {
+      "id": "A05-PRODUCTS",
+      "category": "A05:2021 Security Misconfiguration",
+      "title": "Catalogue endpoint is readable without the documented customer header",
+      "expected": "401 Unauthorized (README: every request needs X-Customer-Id)",
+      "request": {
+        "method": "GET",
+        "path": "/products",
+        "actor": "anonymous"
+      },
+      "observed": {
+        "status": 200
+      },
+      "verdict": "VULNERABLE",
+      "severity": "Low",
+      "evidence": "GET /products returned 200 without X-Customer-Id; authentication is applied inconsistently",
+      "remediation": "Apply the customer_id dependency consistently or document /products as public"
+    },
+    {
+      "id": "A05-ERRORS",
+      "category": "A05:2021 Security Misconfiguration",
+      "title": "Unhandled routes return a JSON error without a debug traceback",
+      "expected": "404 JSON error without internal details",
+      "request": {
+        "method": "GET",
+        "path": "/missing-endpoint"
+      },
+      "observed": {
+        "status": 404,
+        "body": {
+          "error": "The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again."
+        }
+      },
+      "verdict": "PASS",
+      "severity": "Low",
+      "evidence": "The 404 handler returns {'error': ...} and exposes no traceback or stack details",
+      "remediation": "Keep debug mode disabled and retain the generic error handler"
+    },
+    {
+      "id": "A07-AUTH",
+      "category": "A07:2021 Identification and Authentication Failures",
+      "title": "Identity is a self-asserted header with no authentication",
+      "expected": "401/403 without a valid credential",
+      "request": {
+        "method": "POST",
+        "path": "/orders/ORD-1036/pay",
+        "actor": "new session with X-Customer-Id: alice"
+      },
+      "observed": {
+        "thief_pay_status": 200,
+        "missing_header_status": 401,
+        "unregistered_create_status": 201
+      },
+      "verdict": "VULNERABLE",
+      "severity": "High",
+      "evidence": "A new session that only sets X-Customer-Id: alice paid alice's order; any unregistered ID can also create orders",
+      "remediation": "Authenticate with a signed token/session; derive the customer from the credential, not from a client-supplied header"
+    }
+  ]
+}

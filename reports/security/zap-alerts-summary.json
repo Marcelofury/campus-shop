@@ -1,0 +1,129 @@
+{
+  "generated": "2026-12-10T19:42:26+00:00",
+  "target": "http://127.0.0.1:54366",
+  "zap_version": "2.17.1",
+  "alert_instances": 20,
+  "unique_alerts": 5,
+  "alerts": [
+    {
+      "name": "Content Security Policy (CSP) Header Not Set",
+      "risk": "Medium",
+      "confidence": "High",
+      "count": 1,
+      "urls": [
+        "http://127.0.0.1:54366/ui"
+      ],
+      "cweid": "693",
+      "wascid": "15"
+    },
+    {
+      "name": "Missing Anti-clickjacking Header",
+      "risk": "Medium",
+      "confidence": "Medium",
+      "count": 1,
+      "urls": [
+        "http://127.0.0.1:54366/ui"
+      ],
+      "cweid": "1021",
+      "wascid": "15"
+    },
+    {
+      "name": "Modern Web Application",
+      "risk": "Informational",
+      "confidence": "Medium",
+      "count": 1,
+      "urls": [
+        "http://127.0.0.1:54366/ui"
+      ],
+      "cweid": "-1",
+      "wascid": "-1"
+    },
+    {
+      "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+      "risk": "Low",
+      "confidence": "High",
+      "count": 10,
+      "urls": [
+        "http://127.0.0.1:54366/health",
+        "http://127.0.0.1:54366/orders",
+        "http://127.0.0.1:54366/orders/ORD-1001",
+        "http://127.0.0.1:54366/orders/ORD-1001/pay",
+        "http://127.0.0.1:54366/orders/ORD-9999",
+        "http://127.0.0.1:54366/products",
+        "http://127.0.0.1:54366/robots.txt",
+        "http://127.0.0.1:54366/sitemap.xml",
+        "http://127.0.0.1:54366/ui"
+      ],
+      "cweid": "497",
+      "wascid": "13"
+    },
+    {
+      "name": "X-Content-Type-Options Header Missing",
+      "risk": "Low",
+      "confidence": "Medium",
+      "count": 7,
+      "urls": [
+        "http://127.0.0.1:54366/health",
+        "http://127.0.0.1:54366/orders",
+        "http://127.0.0.1:54366/orders/ORD-1001",
+        "http://127.0.0.1:54366/orders/ORD-1001/pay",
+        "http://127.0.0.1:54366/products",
+        "http://127.0.0.1:54366/ui"
+      ],
+      "cweid": "693",
+      "wascid": "15"
+    }
+  ],
+  "seeded_requests": [
+    {
+      "method": "GET",
+      "path": "/ui",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/health",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/products",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/products",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/orders",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "/orders/ORD-1001",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/orders/ORD-1001",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/orders/ORD-1001/pay",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/orders",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "/orders/ORD-9999",
+      "status": 404
+    }
+  ]
+}

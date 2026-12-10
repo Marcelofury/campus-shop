@@ -1,0 +1,67 @@
+OWASP Top 10 checklist
+Generated: 2026-12-10T19:41:04+00:00
+Target: http://127.0.0.1:55313
+Checks: 9  Vulnerable: 8  Passed: 1
+
+[VULNERABLE] A01-IDOR (High)
+  A01:2021 Broken Access Control - Cross-customer read of another customer's order
+  expected: 404 Not Found
+  observed: {"status": 200, "body": {"coupon": null, "customer_id": "alice", "customer_type": "STUDENT", "id": "ORD-1001", "items": [{"quantity": 1, "sku": "NOTEBOOK", "unit_price": 4.0}], "payment_ref": null, "pricing": {"coupon_discount": 0.0, "customer_discount": 0.4, "shipping": 7.5, "subtotal": 4.0, "total": 11.1}, "status": "CREATED"}}
+  evidence: mallory read alice's order ORD-1001 and received customer_id=alice
+  remediation: Enforce ownership in OrderService.get_order and return 404 for a non-owner
+
+[VULNERABLE] A01-SHIP (High)
+  A01:2021 Broken Access Control - Unauthenticated back-office state change
+  expected: 401 Unauthorized (or 403 Forbidden)
+  observed: {"pay_status": 200, "ship_status": 200, "body": {"coupon": null, "customer_id": "alice", "customer_type": "STUDENT", "id": "ORD-1002", "items": [{"quantity": 1, "sku": "NOTEBOOK", "unit_price": 4.0}], "payment_ref": "pay_ORD-1002", "pricing": {"coupon_discount": 0.0, "customer_discount": 0.4, "shipping": 7.5, "subtotal": 4.0, "total": 11.1}, "status": "SHIPPED"}}
+  evidence: An anonymous session with no X-Customer-Id shipped a PAID order
+  remediation: Require an authenticated back-office role and omit ship/deliver from the public API
+
+[VULNERABLE] A03-SQLI (High)
+  A03:2021 Injection - SQL injection in coupon validation
+  expected: 400 unknown coupon
+  observed: {"status": 201, "coupon": "x' OR '1'='1"}
+  evidence: A boolean-tautology coupon bypassed CouponRepository.exists and created an order
+  remediation: Use a parameterized query (WHERE code = ?) and an allow-list; see DEF-01
+
+[VULNERABLE] A04-COUPON-REUSE (Medium)
+  A04:2021 Insecure Design - Single-use coupon can be reused by the same customer
+  expected: Second order rejected with 400 (coupon already used)
+  observed: {"first_status": 201, "second_status": 201}
+  evidence: WELCOME5 was accepted twice for reusealice; the usage table is written but not checked
+  remediation: Reject a coupon when CouponRepository.has_used is true; see DEF-05
+
+[VULNERABLE] A04-RATE (Medium)
+  A04:2021 Insecure Design - No anti-automation or rate limiting on order creation
+  expected: 429 Too Many Requests after a burst, with Retry-After
+  observed: {"created": 30, "throttled": 0}
+  evidence: 30/30 rapid POSTs returned 201 and none returned 429; orders grow unbounded
+  remediation: Add per-customer rate limiting and bound OrderService._orders retention
+
+[VULNERABLE] A05-HEADERS (Low)
+  A05:2021 Security Misconfiguration - Missing security headers and server version disclosure
+  expected: Security headers present and no Server version information
+  observed: {"missing": ["x-content-type-options", "x-frame-options", "content-security-policy", "referrer-policy", "permissions-policy"], "server": "Werkzeug/3.1.9 Python/3.14.3"}
+  evidence: Missing ['x-content-type-options', 'x-frame-options', 'content-security-policy', 'referrer-policy', 'permissions-policy']; Server header discloses 'Werkzeug/3.1.9 Python/3.14.3'
+  remediation: Add X-Content-Type-Options, X-Frame-Options/CSP frame-ancestors, CSP, Referrer-Policy and Permissions-Policy; suppress the Server header
+
+[VULNERABLE] A05-PRODUCTS (Low)
+  A05:2021 Security Misconfiguration - Catalogue endpoint is readable without the documented customer header
+  expected: 401 Unauthorized (README: every request needs X-Customer-Id)
+  observed: {"status": 200}
+  evidence: GET /products returned 200 without X-Customer-Id; authentication is applied inconsistently
+  remediation: Apply the customer_id dependency consistently or document /products as public
+
+[PASS] A05-ERRORS (Low)
+  A05:2021 Security Misconfiguration - Unhandled routes return a JSON error without a debug traceback
+  expected: 404 JSON error without internal details
+  observed: {"status": 404, "body": {"error": "The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again."}}
+  evidence: The 404 handler returns {'error': ...} and exposes no traceback or stack details
+  remediation: Keep debug mode disabled and retain the generic error handler
+
+[VULNERABLE] A07-AUTH (High)
+  A07:2021 Identification and Authentication Failures - Identity is a self-asserted header with no authentication
+  expected: 401/403 without a valid credential
+  observed: {"thief_pay_status": 200, "missing_header_status": 401, "unregistered_create_status": 201}
+  evidence: A new session that only sets X-Customer-Id: alice paid alice's order; any unregistered ID can also create orders
+  remediation: Authenticate with a signed token/session; derive the customer from the credential, not from a client-supplied header
