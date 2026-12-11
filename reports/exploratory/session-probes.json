@@ -1,0 +1,140 @@
+{
+  "generated": "2026-12-11T19:27:34+00:00",
+  "base_url": "http://127.0.0.1:51372",
+  "api": {
+    "duplicate_line_stock": {
+      "scenario": "20 duplicate CAP lines, quantity 1 each; CAP stock is 0",
+      "items": [
+        {
+          "sku": "CAP",
+          "quantity": 1
+        },
+        {
+          "sku": "CAP",
+          "quantity": 1
+        },
+        {
+          "sku": "CAP",
+          "quantity": 1
+        },
+        {
+          "sku": "CAP",
+          "quantity": 1
+        },
+        {
+          "sku": "CAP",
+          "quantity": 1
+        },
+        {
+          "sku": "CAP",
+          "quantity": 1
+        },
+        {
+          "sku": "CAP",
+          "quantity": 1
+        },
+        {
+          "sku": "CAP",
+          "quantity": 1
+        },
+        {
+          "sku": "CAP",
+          "quantity": 1
+        },
+        {
+          "sku": "CAP",
+          "quantity": 1
+        },
+        {
+          "sku": "CAP",
+          "quantity": 1
+        },
+        {
+          "sku": "CAP",
+          "quantity": 1
+        },
+        {
+          "sku": "CAP",
+          "quantity": 1
+        },
+        {
+          "sku": "CAP",
+          "quantity": 1
+        },
+        {
+          "sku": "CAP",
+          "quantity": 1
+        },
+        {
+          "sku": "CAP",
+          "quantity": 1
+        },
+        {
+          "sku": "CAP",
+          "quantity": 1
+        },
+        {
+          "sku": "CAP",
+          "quantity": 1
+        },
+        {
+          "sku": "CAP",
+          "quantity": 1
+        },
+        {
+          "sku": "CAP",
+          "quantity": 1
+        }
+      ],
+      "order_status": 201,
+      "order_id": "ORD-1001",
+      "pay_status": 200,
+      "cap_stock_before": 0,
+      "cap_stock_after": -20,
+      "total": 240.0
+    },
+    "bulk20_below_threshold": {
+      "scenario": "BULK20 on a 4.00 subtotal (below the 200.00 threshold)",
+      "status": 201,
+      "coupon": "BULK20",
+      "pricing": {
+        "coupon_discount": 0.0,
+        "customer_discount": 0.0,
+        "shipping": 7.5,
+        "subtotal": 4.0,
+        "total": 11.5
+      }
+    },
+    "welcome5_low_subtotal": {
+      "scenario": "WELCOME5 on a 4.00 subtotal; flat 5.00 discount exceeds subtotal",
+      "status": 201,
+      "pricing": {
+        "coupon_discount": 5.0,
+        "customer_discount": -0.0,
+        "shipping": 7.5,
+        "subtotal": 4.0,
+        "total": 7.5
+      }
+    },
+    "duplicate_line_stock_isolated": {
+      "scenario": "20 duplicate NOTEBOOK lines of quantity 2 against stock 5",
+      "order_status": 201,
+      "order_id": "ORD-1001",
+      "pay_status": 200,
+      "stock_before": 5,
+      "stock_after": -35,
+      "total": 160.0
+    }
+  },
+  "ui": {
+    "scenario": "Click Pay after the order has been cancelled",
+    "status_after_cancel": "CANCELLED",
+    "button_state": {
+      "payDisabled": false,
+      "cancelDisabled": false,
+      "payVisible": true,
+      "cancelVisible": true
+    },
+    "message": "Error 409"
+  }
+}

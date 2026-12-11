@@ -1,9 +1,11 @@
 # Defect Reports
 
-Defects found in CampusShop by the black-box, white-box and integration suites.
-Each defect has its own report; every report records the strict-xfail test that
-exposes it, so the failure can be reproduced with `--runxfail`. All defects are
-**open** (reported, not fixed) by design for this examination.
+Defects found in CampusShop by the black-box, white-box, integration and
+exploratory suites. Each defect has its own report and a reproducer. The first
+nine are exposed by strict-xfail tests, so the failure can be reproduced with
+`--runxfail`; DEF-10 and DEF-11 were found in the Task 11 exploratory session
+and are reproduced by `exploratory/session_probe.py`. All defects are **open**
+(reported, not fixed) by design for this examination.
 
 | ID | Title | Severity | Priority | Exposing test |
 |----|-------|----------|----------|---------------|
@@ -16,6 +18,8 @@ exposes it, so the failure can be reproduced with `--runxfail`. All defects are
 | [DEF-07](DEF-07-no-refund.md) | Paid order cancelled without refund | High | High | `test_st_paid_to_cancelled_calls_refund` |
 | [DEF-08](DEF-08-cancel-shipped.md) | SHIPPED order can be cancelled | High | Medium | `test_st_cancel_from_shipped_is_invalid` |
 | [DEF-09](DEF-09-single-unit-stock.md) | Single-unit out-of-stock not blocked | High | Low | `test_pay_single_out_of_stock_item_is_rejected` |
+| [DEF-10](DEF-10-duplicate-line-stock.md) | Duplicate line items bypass aggregate stock check | High | High | `exploratory/session_probe.py` (isolated scenario) |
+| [DEF-11](DEF-11-terminal-actions.md) | Terminal orders keep Pay and Cancel enabled | Low | Medium | `exploratory/session_probe.py` (UI scenario) |
 
 Severity measures impact; priority measures fix urgency. They are assigned
 independently, which is why DEF-04 (low severity, high priority) and DEF-09
