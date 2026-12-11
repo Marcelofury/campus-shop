@@ -1,8 +1,12 @@
-# CampusShop (exam starter repository)
+# CampusShop
 
-A small REST service for a university merchandise store. This is the system under test for the Software Quality and Testing practical examination.
+A small REST service for a university merchandise store, submitted for the
+Software Quality and Testing practical examination. The production code in
+`src/` is unchanged except for the additive R7 loyalty implementation; known
+defects are reported, not fixed.
 
-**Do not change anything in `src/` except where Task 4 allows. Report defects; do not fix them.**
+**Submission status:** Tasks 1-12 complete. The final summary and release
+recommendation are in [`docs/final-report.md`](docs/final-report.md).
 
 ## Setup
 
@@ -20,12 +24,35 @@ Python 3.10 or newer is required.
 
 | Path | Purpose |
 |------|---------|
-| `src/campusshop/` | Production code |
+| `src/campusshop/` | Production code (read-only except the additive R7 work) |
 | `ui/index.html` | Minimal web UI, served at `/ui` |
-| `tests/` | Put your tests in `unit/`, `blackbox/`, `whitebox/`, `integration/`, `e2e/` |
-| `docs/` | Your written deliverables; `dependency-graph.md` is provided |
-| `reports/`, `defects/`, `perf/` | Evidence, defect reports, load-test scripts |
-| `.github/workflows/ci.yml` | Starter pipeline (runs `pytest` only; extend it in Task 6) |
+| `tests/` | Layer-scoped suites: `unit/`, `blackbox/`, `whitebox/`, `integration/`, `e2e/` |
+| `docs/` | Written deliverables, including the [final report](docs/final-report.md) |
+| `defects/` | DEF-01 to DEF-11 reports and the [defect index](defects/README.md) |
+| `reports/` | Test, coverage, mutation, security and exploratory evidence |
+| `perf/`, `exploratory/` | Load-test assets and the Task 11 exploratory probe |
+| `.github/workflows/ci.yml` | Lint, test and coverage quality gate |
+
+## Deliverables and evidence
+
+| Task | Main deliverable | Supporting evidence |
+|------|------------------|---------------------|
+| 1 | [`docs/test-plan.md`](docs/test-plan.md) | Risk table, entry/exit criteria |
+| 2 | [`docs/blackbox-design.md`](docs/blackbox-design.md) | `tests/blackbox/` |
+| 3 | [`docs/whitebox.md`](docs/whitebox.md) | `tests/whitebox/`, `reports/coverage/` |
+| 4 | [`docs/tdd-and-doubles.md`](docs/tdd-and-doubles.md) | `tests/unit/`, R7 source and RED/GREEN/REFACTOR commits |
+| 5 | [`docs/integration-plan.md`](docs/integration-plan.md) | `tests/integration/`, `tests/e2e/` |
+| 6 | [`docs/automation.md`](docs/automation.md) | `.github/workflows/ci.yml` |
+| 7 | [`docs/adequacy.md`](docs/adequacy.md) | `reports/mutation/` |
+| 8 | [`defects/README.md`](defects/README.md), [`docs/static-analysis.md`](docs/static-analysis.md) | Defect reports and `reports/static-analysis/` |
+| 9 | [`docs/performance.md`](docs/performance.md) | `perf/`, `reports/perf/` |
+| 10 | [`docs/security.md`](docs/security.md), [`docs/usability.md`](docs/usability.md) | `reports/security/`, `reports/usability/` |
+| 11 | [`docs/exploratory-session.md`](docs/exploratory-session.md), [`docs/ml-testing-note.md`](docs/ml-testing-note.md) | `exploratory/`, `reports/exploratory/` |
+| 12 | [`docs/final-report.md`](docs/final-report.md) | Traceability, release decision and Integrity Statement |
+
+Current automated status: **90 passed, 14 expected failures, 0 failed**, with
+**93.82%** coverage and a **78.79%** mutation score. All 11 reported defects are
+open by design.
 
 ## API
 
@@ -68,4 +95,6 @@ Create-order body:
 | R6 | An order cannot be paid if any item is out of stock at payment time. |
 | R7 | (New, for Task 4.) Students with a `@stud.campus.edu` customer ID and 5 or more items get an extra 2% loyalty discount, after the student discount and before coupons. |
 
-Rule R7 is intentionally **not implemented**. Implement it test-first in Task 4.
+R7 was implemented test-first in Task 4; see
+[`docs/tdd-and-doubles.md`](docs/tdd-and-doubles.md) and
+[`tests/unit/test_loyalty_r7.py`](tests/unit/test_loyalty_r7.py).
